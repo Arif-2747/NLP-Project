@@ -7,10 +7,9 @@ to recommend songs matching or uplifting the user's emotional state.
 import os
 import re
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional
 
 import numpy as np
-import pandas as pd
 from dotenv import load_dotenv
 import nltk
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -32,14 +31,15 @@ load_dotenv()
 class GeminiExplainer:
     """Handles LLM-powered emotional reasoning using Google Gemini API."""
 
-    def __init__(self, api_key: Optional[str] = None):
+    def __init__(self, api_key: Optional[str] = None, model_name: Optional[str] = None):
         self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        self.model_name = (model_name or os.getenv("GEMINI_MODEL") or "gemini-3.8-flash").strip()
         self.client = None
         if self.api_key and self.api_key.strip() and self.api_key != "your_gemini_api_key_here":
             try:
                 from google import genai
                 self.client = genai.Client(api_key=self.api_key.strip())
-            except Exception as e:
+            except Exception:
                 self.client = None
 
     def is_available(self) -> bool:
@@ -49,7 +49,7 @@ class GeminiExplainer:
     def explain(
         self,
         user_input: str,
-        user_sentiment: Dict[str, float],
+        user_sentiment: Dict[str, Any],
         song_rec: Dict[str, Any],
         goal_type: str  # "Mood Matching" or "Mood Uplifting"
     ) -> str:
@@ -57,7 +57,7 @@ class GeminiExplainer:
         Generate natural language reasoning for the recommendation.
         If Gemini is available, uses LLM generation; otherwise falls back to deterministic NLP explanation.
         """
-        if self.is_available():
+        if self.client is not None:
             try:
                 prompt = (
                     f"You are an empathetic, insightful Music & NLP specialist explaining a song recommendation.\n\n"
@@ -77,7 +77,7 @@ class GeminiExplainer:
                 )
 
                 response = self.client.models.generate_content(
-                    model="gemini-2.5-flash",
+                    model=self.model_name,
                     contents=prompt
                 )
                 if response and response.text:
@@ -91,7 +91,7 @@ class GeminiExplainer:
     def _rule_based_fallback(
         self,
         user_input: str,
-        user_sentiment: Dict[str, float],
+        user_sentiment: Dict[str, Any],
         song_rec: Dict[str, Any],
         goal_type: str
     ) -> str:
@@ -123,7 +123,12 @@ class SentimentSongRecommender:
     and Gemini LLM explanation generation.
     """
 
-    def __init__(self, csv_path: Path = DEFAULT_CSV_PATH, api_key: Optional[str] = None):
+    def __init__(
+        self,
+        csv_path: Path = DEFAULT_CSV_PATH,
+        api_key: Optional[str] = None,
+        model_name: Optional[str] = None,
+    ):
         self.csv_path = csv_path
         self.profiles_df = build_song_profiles(csv_path)
         
@@ -139,7 +144,7 @@ class SentimentSongRecommender:
         self.song_tfidf_matrix = self.tfidf.fit_transform(self.profiles_df["semantic_text"].tolist())
         
         # 3. Initialize Gemini Explainer
-        self.explainer = GeminiExplainer(api_key=api_key)
+        self.explainer = GeminiExplainer(api_key=api_key, model_name=model_name)
 
     def analyze_sentiment(self, text: str) -> Dict[str, Any]:
         """
@@ -195,8 +200,8 @@ class SentimentSongRecommender:
         user_polarity = user_sent["compound"]
         
         candidates = []
-        for idx, row in self.profiles_df.iterrows():
-            song_polarity = row["mean_polarity"]
+        for idx, row in enumerate(self.profiles_df.to_dict("records")):
+            song_polarity = float(row["mean_polarity"])
             sem_sim = float(similarities[idx])
             matched_kw = self.find_matched_keywords(user_input, row["words"])
             
@@ -294,7 +299,8 @@ class SentimentSongRecommender:
             },
             "all_ranked_matching": match_ranked[:3],
             "all_ranked_uplifting": uplift_ranked[:3],
-            "llm_used": self.explainer.is_available()
+            "llm_used": self.explainer.is_available(),
+            "llm_model": self.explainer.model_name,
         }
 
 

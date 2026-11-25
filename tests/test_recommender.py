@@ -52,9 +52,10 @@ class TestRecommender(unittest.TestCase):
         self.assertIn(match_song, ["Uptown Funk", "Happy"])
 
     def test_gemini_fallback(self):
-        # Test explainer works with dummy/no key via fallback
-        explainer = GeminiExplainer(api_key=None)
+        # Test explainer works with dummy/no key via fallback and honors model_name
+        explainer = GeminiExplainer(api_key="your_gemini_api_key_here", model_name="gemini-2.5-pro")
         self.assertFalse(explainer.is_available())
+        self.assertEqual(explainer.model_name, "gemini-2.5-pro")
         exp = explainer.explain(
             user_input="Feeling tired",
             user_sentiment={"compound": -0.5, "label": "Negative"},

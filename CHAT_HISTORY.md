@@ -373,6 +373,46 @@ I have saved the entire chat history from the very beginning up to this moment i
 - **Stage 1 (2026-11-12)**: Dataset exploration of lyric_words_meaning (1).csv (8 songs, 44 canonical lyric-meaning pairs, 1,000 users) & architectural design.
 - **Stage 2 (2026-11-12)**: Data preprocessing and song profile construction in `src/preprocess.py` and unit testing in `tests/test_preprocess.py`.
 - **Stage 3 (2026-11-24)**: Core NLP Recommender Engine & Gemini LLM reasoning layer in `src/recommender.py` and verified unit testing in `tests/test_recommender.py` (9/9 passed).
-- **Stage 4 (Pending Confirmation)**: Interactive Frontend (Streamlit Web Application & CLI).
+- **Stage 4 (2026-11-25)**: Interactive Streamlit Web App (`app.py`), CLI (`main.py`), frontend tests (`tests/test_frontend.py`), `.venv` + Pyright setup, and `GEMINI_MODEL=gemini-3.8-flash` support in `.env`.
+- **Stage 5 (2026-11-25)**: Final documentation (`README.md`, `requirements.txt`, and `CHAT_HISTORY.md`).
+
+---
+
+## Turn 7: Stage 4 Execution, Diagnostics Resolution, & Gemini 3.8 Flash Configuration
+
+### 👤 User Request
+**Date & Time**: `2026-11-25 19:19:46 (UTC+4)` to `2026-11-25 19:45:58 (UTC+4)`
+
+- Requested proceeding with Stage 4 (`app.py` + `main.py`).
+- Flagged IDE diagnostics (`streamlit.testing.v1` missing due to Python 3.15 vs 3.13 mismatch, redundant `str()` cast in `tests/test_frontend.py`, and `NoneType` narrowing on `self.client.models` in `src/recommender.py`).
+- Requested `.env` setup for API key + model selection, and switching the default model to **`gemini-3.8-flash`**.
+
+### 🤖 Assistant Response
+**Date & Time**: `2026-11-25 19:20:00 (UTC+4)` to `2026-11-25 19:47:00 (UTC+4)`
+
+1. Built [app.py](file:///c:/Users/arifi/OneDrive/Desktop/MDXB/Sem%207/NLP/Project/app.py), [.streamlit/config.toml](file:///c:/Users/arifi/OneDrive/Desktop/MDXB/Sem%207/NLP/Project/.streamlit/config.toml), [main.py](file:///c:/Users/arifi/OneDrive/Desktop/MDXB/Sem%207/NLP/Project/main.py), and [tests/test_frontend.py](file:///c:/Users/arifi/OneDrive/Desktop/MDXB/Sem%207/NLP/Project/tests/test_frontend.py).
+2. Created Python 3.13 `.venv` (`--system-site-packages`), [pyrightconfig.json](file:///c:/Users/arifi/OneDrive/Desktop/MDXB/Sem%207/NLP/Project/pyrightconfig.json), and [.vscode/settings.json](file:///c:/Users/arifi/OneDrive/Desktop/MDXB/Sem%207/NLP/Project/.vscode/settings.json).
+3. Fixed static type-checking warnings across `tests/test_frontend.py`, `src/recommender.py`, `src/preprocess.py`, `main.py`, and `app.py`.
+4. Created `.env` and wired `GEMINI_MODEL=gemini-3.8-flash` dynamically across backend and UI.
+5. Verified all **13 tests** passing via `unittest` and `pytest`.
+
+---
+
+## Turn 8: Stage 5 Final Documentation & Project Wrap-Up
+
+### 👤 User Request
+**Date & Time**: `2026-11-25 19:51:46 (UTC+4)`
+
+```text
+Continue with Stage 5
+```
+
+### 🤖 Assistant Response
+**Date & Time**: `2026-11-25 19:52:15 (UTC+4)`
+
+Completed Stage 5:
+- Wrote comprehensive project documentation in `README.md`.
+- Created `requirements.txt` listing all project dependencies and verified versions.
+- Updated `CHAT_HISTORY.md` with complete Stage 4 & Stage 5 engineering records.
 
 ---

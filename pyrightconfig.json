@@ -1,0 +1,20 @@
+{
+  "include": [
+    "app.py",
+    "main.py",
+    "src",
+    "tests"
+  ],
+  "exclude": [
+    "nltk_data",
+    ".venv",
+    "**/__pycache__"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.13",
+  "extraPaths": [
+    ".",
+    "C:/Users/arifi/AppData/Local/Programs/Python/Python313/Lib/site-packages"
+  ]
+}

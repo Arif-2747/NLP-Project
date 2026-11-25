@@ -1,0 +1,13 @@
+# Core Data & NLP Pipeline
+pandas>=2.2.0        # verified on 3.0.3
+numpy>=1.26.0        # verified on 2.5.0
+scikit-learn>=1.5.0  # verified on 1.9.0
+nltk>=3.9.0          # verified on 3.9.4
+
+# Environment & Gemini LLM Reasoning
+python-dotenv>=1.0.0 # verified on 1.2.2
+google-genai>=1.0.0  # verified on 2.10.0
+
+# Frontend & Testing
+streamlit>=1.40.0    # verified on 1.59.0
+pytest>=8.0.0        # verified on 9.1.1

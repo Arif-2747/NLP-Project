@@ -92,7 +92,8 @@ def build_song_profiles(csv_path: Path = DEFAULT_CSV_PATH) -> pd.DataFrame:
     
     profiles: List[Dict[str, Any]] = []
     
-    for song_name, group in unique_entries.groupby("Song_Name"):
+    for song_key, group in unique_entries.groupby("Song_Name"):
+        song_name = str(song_key)
         words = group["Word"].tolist()
         meanings = group["Meaning"].tolist()
         polarities = group["Polarity_Score"].tolist()
