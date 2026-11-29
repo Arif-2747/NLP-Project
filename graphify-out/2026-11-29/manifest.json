@@ -1,0 +1,72 @@
+{
+  ".vscode/settings.json": {
+    "mtime": 1795621075.506182,
+    "ast_hash": "075760028455dda8bcce4d5ea2f5169a",
+    "semantic_hash": "075760028455dda8bcce4d5ea2f5169a"
+  },
+  "app.py": {
+    "mtime": 1795621418.2535863,
+    "ast_hash": "2586883b2b5e47c1237e8d83b8e5a8fd",
+    "semantic_hash": "2586883b2b5e47c1237e8d83b8e5a8fd"
+  },
+  "main.py": {
+    "mtime": 1795621541.5528889,
+    "ast_hash": "7f4edee71ed8f16f29effc24bc249f28",
+    "semantic_hash": "7f4edee71ed8f16f29effc24bc249f28"
+  },
+  "pyrightconfig.json": {
+    "mtime": 1795620996.6616166,
+    "ast_hash": "309a4445774a3e9734b8546cb6f7cfb8",
+    "semantic_hash": "309a4445774a3e9734b8546cb6f7cfb8"
+  },
+  "src/__init__.py": {
+    "mtime": 1794461718.131445,
+    "ast_hash": "231def268cfbf214e47c77e9902155d8",
+    "semantic_hash": "231def268cfbf214e47c77e9902155d8"
+  },
+  "src/preprocess.py": {
+    "mtime": 1795620889.2469049,
+    "ast_hash": "db5d0459207b3feca9522f7b73018ff4",
+    "semantic_hash": "db5d0459207b3feca9522f7b73018ff4"
+  },
+  "src/recommender.py": {
+    "mtime": 1795621672.3986123,
+    "ast_hash": "898a5dab23d272cc2b96df420d300d6a",
+    "semantic_hash": "898a5dab23d272cc2b96df420d300d6a"
+  },
+  "tests/__init__.py": {
+    "mtime": 1795620573.9944887,
+    "ast_hash": "61e0902cb688f9641568fd65551123bd",
+    "semantic_hash": "61e0902cb688f9641568fd65551123bd"
+  },
+  "tests/test_frontend.py": {
+    "mtime": 1795621146.9258075,
+    "ast_hash": "c5581afee0fcfcdd7fad22742029bdae",
+    "semantic_hash": "c5581afee0fcfcdd7fad22742029bdae"
+  },
+  "tests/test_preprocess.py": {
+    "mtime": 1794461722.256946,
+    "ast_hash": "a89a7de819d00576a2f596aca29dde49",
+    "semantic_hash": "a89a7de819d00576a2f596aca29dde49"
+  },
+  "tests/test_recommender.py": {
+    "mtime": 1795621418.5470874,
+    "ast_hash": "0d88e0438c72be4a99fca99fcc35064b",
+    "semantic_hash": "0d88e0438c72be4a99fca99fcc35064b"
+  },
+  "CHAT_HISTORY.md": {
+    "mtime": 1795621975.784751,
+    "ast_hash": "dcdcbab1959df15dfa94207b0ac0ddf7",
+    "semantic_hash": "dcdcbab1959df15dfa94207b0ac0ddf7"
+  },
+  "README.md": {
+    "mtime": 1795621975.9036343,
+    "ast_hash": "378d7f769288f7538ed2524de3fc3cda",
+    "semantic_hash": "378d7f769288f7538ed2524de3fc3cda"
+  },
+  "requirements.txt": {
+    "mtime": 1795621942.002,
+    "ast_hash": "8f1093842cba7ff6777f0ed56c091067",
+    "semantic_hash": "8f1093842cba7ff6777f0ed56c091067"
+  }
+}

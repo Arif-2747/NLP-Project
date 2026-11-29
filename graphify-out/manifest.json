@@ -5,14 +5,14 @@
     "semantic_hash": "075760028455dda8bcce4d5ea2f5169a"
   },
   "app.py": {
-    "mtime": 1795621418.2535863,
-    "ast_hash": "2586883b2b5e47c1237e8d83b8e5a8fd",
-    "semantic_hash": "2586883b2b5e47c1237e8d83b8e5a8fd"
+    "mtime": 1795930019.1233003,
+    "ast_hash": "20cfa61d03d64c7a77a6030ca58d788c",
+    "semantic_hash": ""
   },
   "main.py": {
-    "mtime": 1795621541.5528889,
-    "ast_hash": "7f4edee71ed8f16f29effc24bc249f28",
-    "semantic_hash": "7f4edee71ed8f16f29effc24bc249f28"
+    "mtime": 1795930019.2373714,
+    "ast_hash": "356762b8e1634295ad6e7bc670aba4b5",
+    "semantic_hash": ""
   },
   "pyrightconfig.json": {
     "mtime": 1795620996.6616166,
@@ -25,14 +25,14 @@
     "semantic_hash": "231def268cfbf214e47c77e9902155d8"
   },
   "src/preprocess.py": {
-    "mtime": 1795620889.2469049,
-    "ast_hash": "db5d0459207b3feca9522f7b73018ff4",
-    "semantic_hash": "db5d0459207b3feca9522f7b73018ff4"
+    "mtime": 1795930019.4245524,
+    "ast_hash": "b406dffab06acbe7d3317c149bbdf878",
+    "semantic_hash": ""
   },
   "src/recommender.py": {
-    "mtime": 1795621672.3986123,
-    "ast_hash": "898a5dab23d272cc2b96df420d300d6a",
-    "semantic_hash": "898a5dab23d272cc2b96df420d300d6a"
+    "mtime": 1795930019.6553483,
+    "ast_hash": "e8174b16f8a3e59fcd3158dcab696fb6",
+    "semantic_hash": ""
   },
   "tests/__init__.py": {
     "mtime": 1795620573.9944887,
@@ -40,33 +40,43 @@
     "semantic_hash": "61e0902cb688f9641568fd65551123bd"
   },
   "tests/test_frontend.py": {
-    "mtime": 1795621146.9258075,
-    "ast_hash": "c5581afee0fcfcdd7fad22742029bdae",
-    "semantic_hash": "c5581afee0fcfcdd7fad22742029bdae"
+    "mtime": 1795930019.7509706,
+    "ast_hash": "e5a7cd93b7d885cd45216f64f53b8e36",
+    "semantic_hash": ""
   },
   "tests/test_preprocess.py": {
-    "mtime": 1794461722.256946,
-    "ast_hash": "a89a7de819d00576a2f596aca29dde49",
-    "semantic_hash": "a89a7de819d00576a2f596aca29dde49"
+    "mtime": 1795930019.8311095,
+    "ast_hash": "e8bcf195b3b77b60e5eb09c46ebea01d",
+    "semantic_hash": ""
   },
   "tests/test_recommender.py": {
-    "mtime": 1795621418.5470874,
-    "ast_hash": "0d88e0438c72be4a99fca99fcc35064b",
-    "semantic_hash": "0d88e0438c72be4a99fca99fcc35064b"
+    "mtime": 1795930019.926268,
+    "ast_hash": "2171ce690a5893c85aa777d47b4ee757",
+    "semantic_hash": ""
   },
   "CHAT_HISTORY.md": {
-    "mtime": 1795621975.784751,
-    "ast_hash": "dcdcbab1959df15dfa94207b0ac0ddf7",
-    "semantic_hash": "dcdcbab1959df15dfa94207b0ac0ddf7"
+    "mtime": 1795930010.9488873,
+    "ast_hash": "c314f549b2c4c22ccecb2440fe221fce",
+    "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795621975.9036343,
-    "ast_hash": "378d7f769288f7538ed2524de3fc3cda",
-    "semantic_hash": "378d7f769288f7538ed2524de3fc3cda"
+    "mtime": 1795930009.604987,
+    "ast_hash": "d08ab0f0c3a5321023c16bdead0fdee8",
+    "semantic_hash": ""
   },
   "requirements.txt": {
     "mtime": 1795621942.002,
     "ast_hash": "8f1093842cba7ff6777f0ed56c091067",
     "semantic_hash": "8f1093842cba7ff6777f0ed56c091067"
+  },
+  "graphify-out/memory/query_20261125_185402_trace_each_and_everything_possible_across_the_proj.md": {
+    "mtime": 1795632842.3152063,
+    "ast_hash": "5fe01e39cedc7ae426fc14471ab26b3f",
+    "semantic_hash": ""
+  },
+  "nltk_data/sentiment/vader_lexicon/vader_lexicon.txt": {
+    "mtime": 1795537684.9772115,
+    "ast_hash": "071012629a9bec094d18658e0dc58e11",
+    "semantic_hash": ""
   }
 }

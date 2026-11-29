@@ -38,6 +38,8 @@ class TestStreamlitFrontend(unittest.TestCase):
 
         self.assertFalse(at.exception)
         self.assertEqual(len(at.text_area), 1)
+        sidebar_text = "\n".join(m.value for m in at.sidebar.markdown)
+        self.assertIn("125 songs", sidebar_text)
 
         # Empty submission should display a warning cleanly
         analyze_btn = [b for b in at.button if b.label == "Analyze mood & recommend"][0]
@@ -52,10 +54,9 @@ class TestStreamlitFrontend(unittest.TestCase):
 
         self.assertFalse(at.exception)
         rendered_markdown = "\n".join(m.value for m in at.markdown)
-        self.assertIn("Someone Like You", rendered_markdown)
-        self.assertIn("Weightless", rendered_markdown)
         self.assertIn("Mood Matching", rendered_markdown)
         self.assertIn("Mood Uplifting", rendered_markdown)
+        self.assertIn("by ", rendered_markdown)
 
     def test_sample_button_populates_input(self):
         app_path = str(Path(__file__).resolve().parent.parent / "app.py")

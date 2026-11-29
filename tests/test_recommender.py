@@ -15,61 +15,61 @@ class TestRecommender(unittest.TestCase):
         cls.recommender = SentimentSongRecommender()
 
     def test_sentiment_analysis(self):
-        # Negative test case
         neg_res = self.recommender.analyze_sentiment("I am heartbroken, crying, and feeling terrible.")
         self.assertEqual(neg_res["label"], "Negative")
         self.assertLess(neg_res["compound"], -0.4)
-        
-        # Positive test case
+
         pos_res = self.recommender.analyze_sentiment("I am so thrilled, happy, and dancing with excitement!")
         self.assertEqual(pos_res["label"], "Positive")
         self.assertGreater(pos_res["compound"], 0.4)
 
     def test_semantic_similarity(self):
-        # Text sharing keywords with 'Someone Like You'
         sims = self.recommender.compute_semantic_similarity("I have so much heartbreak and regret over goodbye")
-        self.assertEqual(len(sims), 8)
+        self.assertEqual(len(sims), 125)
         self.assertTrue(any(s > 0.0 for s in sims))
 
     def test_mood_matching_sad_input(self):
-        # Sad input should recommend Someone Like You or Fix You for matching
-        result = self.recommender.recommend("I feel so heartbroken, sad and exhausted today.")
-        match_song = result["mood_match"]["song_name"]
-        self.assertIn(match_song, ["Someone Like You", "Fix You"])
-        self.assertTrue(len(result["mood_match"]["explanation"]) > 30)
+        result = self.recommender.recommend("I am heartbroken and full of regret after saying goodbye to someone I love.")
+        match_song = result["mood_match"]
+        self.assertLess(match_song["mean_polarity"], 0.0)
+        self.assertTrue(len(match_song["artist_name"]) > 0)
+        self.assertTrue(len(match_song["explanation"]) > 30)
 
     def test_mood_uplifting_sad_input(self):
-        # For sad input, uplifting should offer comfort/healing or relaxation
-        result = self.recommender.recommend("I feel so heartbroken, sad and exhausted today.")
-        uplift_song = result["mood_uplift"]["song_name"]
-        self.assertIn(uplift_song, ["Fix You", "Weightless", "Clair de Lune", "Stronger", "Happy"])
-        self.assertTrue(len(result["mood_uplift"]["explanation"]) > 30)
+        result = self.recommender.recommend("I feel so exhausted and sad today, everything is falling apart.")
+        uplift_song = result["mood_uplift"]
+        self.assertGreater(uplift_song["mean_polarity"], 0.2)
+        self.assertNotEqual(uplift_song["song_name"], result["mood_match"]["song_name"])
+        self.assertTrue(len(uplift_song["explanation"]) > 30)
 
     def test_high_energy_input(self):
-        # Energetic party input
         result = self.recommender.recommend("Let's go party and dance all night with great energy!")
-        match_song = result["mood_match"]["song_name"]
-        self.assertIn(match_song, ["Uptown Funk", "Happy"])
+        match_song = result["mood_match"]
+        uplift_song = result["mood_uplift"]
+        self.assertGreater(match_song["mean_polarity"], 0.2)
+        self.assertGreater(uplift_song["mean_polarity"], 0.2)
+        self.assertNotEqual(match_song["song_name"], uplift_song["song_name"])
 
     def test_gemini_fallback(self):
-        # Test explainer works with dummy/no key via fallback and honors model_name
-        explainer = GeminiExplainer(api_key="your_gemini_api_key_here", model_name="gemini-2.5-pro")
+        explainer = GeminiExplainer(api_key="your_gemini_api_key_here", model_name="gemini-3.8-flash")
         self.assertFalse(explainer.is_available())
-        self.assertEqual(explainer.model_name, "gemini-2.5-pro")
+        self.assertEqual(explainer.model_name, "gemini-3.8-flash")
         exp = explainer.explain(
             user_input="Feeling tired",
             user_sentiment={"compound": -0.5, "label": "Negative"},
             song_rec={
-                "song_name": "Weightless",
-                "emotion_category": "Deep Relaxation",
-                "mean_polarity": 0.53,
-                "words": ["weightless", "relax", "breathe"],
-                "uplifting_role": "Anti-anxiety and stress relief",
-                "matched_keywords": []
+                "song_name": "Fix You",
+                "artist_name": "Coldplay",
+                "emotion_category": "Bittersweet / Emotional Arc",
+                "mean_polarity": 0.0,
+                "words": ["tears", "lose", "tired", "fix", "home", "lights"],
+                "uplifting_role": "Healing bridge - moves through struggle toward comfort and hope.",
+                "matched_keywords": ["tired"]
             },
             goal_type="Mood Uplifting"
         )
-        self.assertIn("Weightless", exp)
+        self.assertIn("Fix You", exp)
+        self.assertIn("Coldplay", exp)
         self.assertIn("-0.50", exp)
 
     def test_empty_input_raises_error(self):

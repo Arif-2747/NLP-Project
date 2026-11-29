@@ -416,3 +416,23 @@ Completed Stage 5:
 - Updated `CHAT_HISTORY.md` with complete Stage 4 & Stage 5 engineering records.
 
 ---
+
+## Turn 9: Dataset Upgrade (`lyric_words_meaning.csv` — 125 Songs, 102 Artists)
+
+### 👤 User Request
+**Date & Time**: `2026-11-29 09:20:12 (UTC+4)`
+
+```text
+Update the project based in the new csv file. Use /karpathy-guidelines and /context-engineering-collection skills for this task along with all the other necessary skills required.
+```
+
+### 🤖 Assistant Response
+**Date & Time**: `2026-11-29 09:27:00 (UTC+4)`
+
+Upgraded the full pipeline for `lyric_words_meaning.csv` (4,864 rows, 880 users, 125 songs, 102 artists, 691 unique lyric-meaning pairs):
+- Updated `src/preprocess.py` (`DEFAULT_CSV_PATH`, `Artist_Name` schema validation, data-driven `_classify_emotion_profile()` replacing the 8-song hardcoded dict).
+- Updated `src/recommender.py` to remove hardcoded song lists and score all 125 songs dynamically via continuous valence + TF-IDF + positive lyric ratio, ensuring distinct Mood Matching and Mood Uplifting selections and including `artist_name` in Gemini prompts & fallbacks.
+- Updated `app.py` and `main.py` to display `Artist_Name` and dynamically compute catalog stats (`125 songs / 102 artists / 691 lyric meanings`).
+- Updated and passed all 13 tests (`unittest` and `pytest`), updated `README.md`, and refreshed `graphify-out/`.
+
+---

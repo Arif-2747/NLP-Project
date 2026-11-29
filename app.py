@@ -312,6 +312,7 @@ def render_song_card(mode_label: str, rec: dict, accent_pill: str) -> str:
     <div class="editorial-card">
         <div class="card-mode">{html.escape(mode_label)}</div>
         <div class="song-title">{html.escape(rec['song_name'])}</div>
+        <div style="font-size:0.9rem; color:#6C706B; margin:-0.3rem 0 0.7rem 0;">by {html.escape(rec['artist_name'])}</div>
         <div>
             <span class="pill {accent_pill}">{sub_badge}</span>
             <span class="pill pill-neutral">Polarity {rec['mean_polarity']:+.2f}</span>
@@ -360,17 +361,22 @@ def main() -> None:
         )
 
         st.divider()
+        num_songs = len(recommender.profiles_df)
+        num_artists = int(recommender.profiles_df["artist_name"].nunique())
+        num_meanings = int(recommender.profiles_df["num_words"].sum())
         st.markdown('<div class="eyebrow">Pipeline Specs</div>', unsafe_allow_html=True)
         st.markdown(
             "- **Sentiment**: NLTK VADER\n"
             "- **Semantics**: TF-IDF (1–2 ngrams) + Cosine\n"
-            "- **Corpus**: 8 songs / 44 lyric meanings\n"
+            f"- **Corpus**: {num_songs} songs / {num_artists} artists / {num_meanings} lyric meanings\n"
             "- **Reasoning**: Google `google-genai`"
         )
 
-        with st.expander("Inspect Song Profiles (8)"):
-            display_df = recommender.profiles_df[["song_name", "mean_polarity", "emotion_category"]].copy()
-            display_df.columns = ["Song", "Polarity", "Category"]
+        with st.expander(f"Inspect Song Profiles ({num_songs})"):
+            display_df = recommender.profiles_df[
+                ["song_name", "artist_name", "mean_polarity", "emotion_category"]
+            ].copy()
+            display_df.columns = ["Song", "Artist", "Polarity", "Category"]
             st.dataframe(display_df, hide_index=True, width="stretch")
 
     # Main Editorial Masthead
@@ -456,15 +462,15 @@ def main() -> None:
             tab_m, tab_u = st.tabs(["Mood Matching Scores", "Mood Uplifting Scores"])
             with tab_m:
                 df_m = pd.DataFrame(result["all_ranked_matching"])[
-                    ["song_name", "emotion_category", "mean_polarity", "semantic_similarity", "match_score"]
+                    ["song_name", "artist_name", "emotion_category", "mean_polarity", "semantic_similarity", "match_score"]
                 ]
-                df_m.columns = ["Song", "Category", "Mean Polarity", "TF-IDF Cosine Sim", "Match Score"]
+                df_m.columns = ["Song", "Artist", "Category", "Mean Polarity", "TF-IDF Cosine Sim", "Match Score"]
                 st.dataframe(df_m, hide_index=True, width="stretch")
             with tab_u:
                 df_u = pd.DataFrame(result["all_ranked_uplifting"])[
-                    ["song_name", "emotion_category", "mean_polarity", "semantic_similarity", "uplift_score"]
+                    ["song_name", "artist_name", "emotion_category", "mean_polarity", "semantic_similarity", "uplift_score"]
                 ]
-                df_u.columns = ["Song", "Category", "Mean Polarity", "TF-IDF Cosine Sim", "Uplift Score"]
+                df_u.columns = ["Song", "Artist", "Category", "Mean Polarity", "TF-IDF Cosine Sim", "Uplift Score"]
                 st.dataframe(df_u, hide_index=True, width="stretch")
 
 

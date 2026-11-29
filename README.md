@@ -9,12 +9,12 @@ An interpretable Natural Language Processing (NLP) project that analyzes a user'
 The system follows a two-stage hybrid pipeline:
 
 1. **Classical NLP Core (`src/preprocess.py`, `src/recommender.py`)**
-   - **Data Profile Builder**: Aggregates `lyric_words_meaning (1).csv` (5,522 rows, 1,000 synthetic user sessions) into **8 canonical song mood profiles** covering **44 unique lyric keywords and contextual meanings** (polarity scores from `-0.9` to `+0.9`).
+   - **Data Profile Builder**: Aggregates `lyric_words_meaning.csv` (4,864 rows, 880 user sessions) into **125 canonical song mood profiles** across **102 artists**, covering **691 unique lyric word-meaning pairs** (polarity scores from `-0.9` to `+0.9`) and dynamically deriving each song's emotion category and uplifting role from its polarity distribution.
    - **Sentiment Scoring**: Uses **NLTK VADER** (`SentimentIntensityAnalyzer`) with a self-contained local `nltk_data/` lexicon to extract `compound`, `pos`, `neu`, and `neg` scores.
-   - **Semantic Similarity**: Uses **Scikit-learn `TfidfVectorizer`** (English stopwords, 1–2 n-grams) + **Cosine Similarity** to match user phrasing against song lyric meanings and emotional tags.
+   - **Semantic Similarity**: Uses **Scikit-learn `TfidfVectorizer`** (English stopwords, 1–2 n-grams) + **Cosine Similarity** to match user phrasing against song names, artist names, derived emotion categories, and lyric meanings.
    - **Dual-Goal Ranking**:
-     - **Mood Matching**: Minimizes polarity distance while maximizing TF-IDF semantic alignment and direct keyword overlap.
-     - **Mood Uplifting**: Routes distressed/exhausted inputs toward restorative comfort (*Fix You*), anti-anxiety relaxation (*Weightless* / *Clair de Lune*), or resilience (*Stronger*), and elevates neutral/positive inputs toward energetic joy (*Happy* / *Uptown Funk* / *Eye of the Tiger*).
+     - **Mood Matching**: Combines valence proximity (`0.45`) with TF-IDF semantic similarity (`0.55`) and direct lyric keyword overlap.
+     - **Mood Uplifting**: Dynamically targets positive valence (`+0.50` to `+0.65`) weighted by positive lyric ratio, target valence alignment, and topical relevance, always selecting a complementary positive track.
 
 2. **LLM Reasoning Layer (`GeminiExplainer` in `src/recommender.py`)**
    - Reads `GEMINI_API_KEY` and `GEMINI_MODEL` (default: `gemini-3.8-flash`) from `.env` via `python-dotenv`.
@@ -23,18 +23,17 @@ The system follows a two-stage hybrid pipeline:
 
 ---
 
-## 2. Song Catalog Summary
+## 2. Dataset & Emotion Spectrum Summary
 
-| Song Name | Mean Polarity | Archetype Category | Uplifting Transition Role |
-| :--- | :---: | :--- | :--- |
-| **Someone Like You** | `-0.23` | Sadness / Heartbreak | Cathartic release |
-| **Fix You** | `+0.00` | Grief / Healing & Comfort | Restorative comfort & hope |
-| **Stronger** | `+0.27` | Resilience / Overcoming Adversity | Empowerment & grit |
-| **Clair de Lune** | `+0.40` | Calm / Tranquil / Peaceful | Soothing & grounding |
-| **Eye of the Tiger** | `+0.43` | Drive / Motivation / Triumph | Adrenaline & focus |
-| **Happy** | `+0.50` | Pure Joy / Cheerful / Playful | Instant elevation |
-| **Weightless** | `+0.53` | Deep Relaxation / Stress Relief | Anti-anxiety & tension release |
-| **Uptown Funk** | `+0.65` | Euphoric / Energetic / Party | High energy & celebration |
+The 125 songs span `mean_polarity` values from `-0.78` (*Zombie* by The Cranberries) to `+0.65` (*Feeling Good* by Nina Simone, *I Gotta Feeling* by Black Eyed Peas, *Fly Me to the Moon* by Frank Sinatra):
+
+| Mean Polarity Range | Derived Emotion Category | Song Count | Example Tracks |
+| :--- | :--- | :---: | :--- |
+| `<= -0.35` | Deep Sorrow / Heavy Melancholy | 17 | *Zombie* (The Cranberries), *Back to Black* (Amy Winehouse), *Hurt* (Johnny Cash) |
+| `-0.35` to `-0.10` | Melancholy / Reflective Sadness | 31 | *Rolling in the Deep* (Adele), *Someone Like You* (Adele) |
+| `-0.10` to `+0.15` | Bittersweet / Emotional Arc & Balanced | 38 | *Fix You* (Coldplay), *Creep* (Radiohead), *Hello* (Adele) |
+| `+0.15` to `+0.40` | Hopeful / Resilient Drive | 17 | *Stronger* (Kanye West), *Imagine* (John Lennon) |
+| `> +0.40` | Warm / Optimistic & Joyful Energy | 22 | *Eye of the Tiger* (Survivor), *Happy* (Pharrell Williams), *Levitating* (Dua Lipa), *Feeling Good* (Nina Simone) |
 
 ---
 
@@ -48,7 +47,7 @@ Project/
 ├── .vscode/settings.json        # Workspace Python interpreter & test settings
 ├── pyrightconfig.json           # Pyright/BasedPyright config pointing to .venv
 ├── requirements.txt             # Python dependencies
-├── lyric_words_meaning (1).csv  # Raw annotated lyric sentiment dataset
+├── lyric_words_meaning.csv      # Raw annotated lyric sentiment dataset (125 songs)
 ├── nltk_data/                   # Local VADER lexicon archive for offline use
 ├── src/
 │   ├── __init__.py
