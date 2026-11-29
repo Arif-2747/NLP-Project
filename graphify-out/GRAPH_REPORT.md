@@ -1,16 +1,16 @@
 # Graph Report - Project  (2026-11-29)
 
 ## Corpus Check
-- 14 files · ~106,018 words
+- 14 files · ~105,825 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 190 nodes · 262 edges · 15 communities (14 shown, 1 thin omitted)
+- 191 nodes · 263 edges · 15 communities (14 shown, 1 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `361da9a3`
+- Built from commit: `d822ebb9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,9 +33,9 @@
 ## God Nodes (most connected - your core abstractions)
 1. `SentimentSongRecommender` - 15 edges
 2. `GeminiExplainer` - 14 edges
-3. `lyric_words_meaning (1).csv Dataset (5,522 rows, 1,000 sessions, 44 keywords)` - 12 edges
-4. `build_song_profiles()` - 11 edges
-5. `TestRecommender` - 11 edges
+3. `TestRecommender` - 12 edges
+4. `lyric_words_meaning (1).csv Dataset (5,522 rows, 1,000 sessions, 44 keywords)` - 12 edges
+5. `build_song_profiles()` - 11 edges
 6. `Sentiment-Based Song Recommender System (NLP Project)` - 11 edges
 7. `requirements.txt Dependency Manifest` - 10 edges
 8. `run_cli()` - 8 edges
@@ -69,20 +69,20 @@ Cohesion: 0.14
 Nodes (14): CHAT_HISTORY.md Engineering Log (MDXB Sem 7 NLP), Stage 4: Interactive Frontend (Streamlit App & CLI), Stage 5: Final Documentation & Academic Wrap-Up, format_recommendation(), main(), Any, Interactive CLI entrypoint for the Sentiment-Based Song Recommender. Supports bo, Format recommendation output cleanly for terminal display. (+6 more)
 
 ### Community 1 - "Dataset Preprocessing & Song Profiles"
-Cohesion: 0.15
-Nodes (15): Backend-First Delivery & Natural Language Input Scope Decision, Andrej Karpathy Guidelines (Simplicity First, Surgical Changes, Goal-Driven), Stage 2: Data Preprocessing & Song Profile Construction, DataFrame, build_song_profiles(), _classify_emotion_profile(), load_raw_dataset(), Path (+7 more)
+Cohesion: 0.17
+Nodes (14): Backend-First Delivery & Natural Language Input Scope Decision, Andrej Karpathy Guidelines (Simplicity First, Surgical Changes, Goal-Driven), Stage 2: Data Preprocessing & Song Profile Construction, DataFrame, build_song_profiles(), _classify_emotion_profile(), load_raw_dataset(), Path (+6 more)
 
 ### Community 2 - "Gemini LLM Explanation Layer"
-Cohesion: 0.13
-Nodes (12): ndarray, Mood Matching Dual-Goal Ranking, Any, Main NLP Pipeline combining VADER sentiment analysis, TF-IDF cosine similarity,, Analyze sentiment of user text using NLTK VADER.          Returns:             D, Compute cosine similarity between user input and all song semantic profiles., Extract lyric keywords explicitly mentioned or rooted in user text., End-to-end recommendation returning both Mood Matching and Mood Uplifting recomm (+4 more)
+Cohesion: 0.18
+Nodes (8): Mood Matching Dual-Goal Ranking, Any, Analyze sentiment of user text using NLTK VADER., Extract lyric keywords whose root appears at a word boundary in user text., Return Mood Matching and Mood Uplifting recommendations with NLP metrics and rea, Check if Gemini client is configured and available., Generate natural language reasoning via Gemini, falling back to NLP rules., Deterministic explanation fallback when LLM API is offline or unconfigured.
 
 ### Community 3 - "NLP Recommender Engine & Tests"
-Cohesion: 0.12
-Nodes (11): Architectural Pivot: Hybrid Classical NLP + Gemini-Only LLM Reasoning, Stage 3: Core NLP Engine & Gemini LLM Layer, Deterministic Rule-Based NLP Explanation Fallback, Two-Stage Hybrid NLP + Gemini Pipeline, numpy (>=1.26.0, verified 2.5.0), pytest (>=8.0.0, verified 9.1.1), GeminiExplainer, Core NLP Recommendation Engine & Gemini LLM Explanation Layer. Combines VADER se (+3 more)
+Cohesion: 0.10
+Nodes (14): Architectural Pivot: Hybrid Classical NLP + Gemini-Only LLM Reasoning, Stage 3: Core NLP Engine & Gemini LLM Layer, Deterministic Rule-Based NLP Explanation Fallback, Two-Stage Hybrid NLP + Gemini Pipeline, numpy (>=1.26.0, verified 2.5.0), pytest (>=8.0.0, verified 9.1.1), GeminiExplainer, Path (+6 more)
 
 ### Community 4 - "NLP Scoring & Dependency Stack"
-Cohesion: 0.15
-Nodes (13): Stage 4 Static Type & Python 3.13/3.15 Diagnostics Resolution, Environment Configuration (.env & .env.example), Gemini LLM Reasoning Layer (gemini-3.8-flash), TF-IDF Vectorizer (1-2 n-grams) + Cosine Similarity, NLTK VADER SentimentIntensityAnalyzer & Local nltk_data Lexicon, Python 3.13 .venv & Pyright Configuration, google-genai (>=1.0.0, verified 2.10.0), requirements.txt Dependency Manifest (+5 more)
+Cohesion: 0.12
+Nodes (15): Stage 4 Static Type & Python 3.13/3.15 Diagnostics Resolution, ndarray, Environment Configuration (.env & .env.example), Gemini LLM Reasoning Layer (gemini-3.8-flash), TF-IDF Vectorizer (1-2 n-grams) + Cosine Similarity, NLTK VADER SentimentIntensityAnalyzer & Local nltk_data Lexicon, Python 3.13 .venv & Pyright Configuration, google-genai (>=1.0.0, verified 2.10.0) (+7 more)
 
 ### Community 5 - "Streamlit Web Frontend"
 Cohesion: 0.20
@@ -124,17 +124,17 @@ Nodes (3): Answer, Q: Trace each and everything possible across the project grap
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SentimentSongRecommender` connect `Gemini LLM Explanation Layer` to `Interactive CLI & Frontend Verification`, `Dataset Preprocessing & Song Profiles`, `NLP Recommender Engine & Tests`, `Streamlit Web Frontend`?**
-  _High betweenness centrality (0.124) - this node is a cross-community bridge._
-- **Why does `GeminiExplainer` connect `NLP Recommender Engine & Tests` to `Dataset Preprocessing & Song Profiles`, `Gemini LLM Explanation Layer`, `NLP Scoring & Dependency Stack`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
+- **Why does `SentimentSongRecommender` connect `NLP Recommender Engine & Tests` to `Interactive CLI & Frontend Verification`, `Gemini LLM Explanation Layer`, `NLP Scoring & Dependency Stack`, `Streamlit Web Frontend`?**
+  _High betweenness centrality (0.126) - this node is a cross-community bridge._
+- **Why does `GeminiExplainer` connect `NLP Recommender Engine & Tests` to `Gemini LLM Explanation Layer`, `NLP Scoring & Dependency Stack`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **Why does `Sentiment-Based Song Recommender System (NLP Project)` connect `Project Engineering Log & Guidelines` to `Community 11`, `Community 12`, `Community 13`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `SentimentSongRecommender` (e.g. with `Any` and `SentimentSongRecommender`) actually correct?**
   _`SentimentSongRecommender` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `GeminiExplainer` (e.g. with `google-genai (>=1.0.0, verified 2.10.0)` and `TestRecommender`) actually correct?**
   _`GeminiExplainer` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 2 inferred relationships involving `lyric_words_meaning (1).csv Dataset (5,522 rows, 1,000 sessions, 44 keywords)` (e.g. with `build_song_profiles()` and `load_raw_dataset()`) actually correct?**
-  _`lyric_words_meaning (1).csv Dataset (5,522 rows, 1,000 sessions, 44 keywords)` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `TestRecommender` (e.g. with `GeminiExplainer` and `SentimentSongRecommender`) actually correct?**
   _`TestRecommender` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 2 inferred relationships involving `lyric_words_meaning (1).csv Dataset (5,522 rows, 1,000 sessions, 44 keywords)` (e.g. with `build_song_profiles()` and `load_raw_dataset()`) actually correct?**
+  _`lyric_words_meaning (1).csv Dataset (5,522 rows, 1,000 sessions, 44 keywords)` has 2 INFERRED edges - model-reasoned connections that need verification._

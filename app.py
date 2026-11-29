@@ -291,12 +291,12 @@ def render_spectrum(user_val: float, match_song: dict, uplift_song: dict) -> str
 
 def render_song_card(mode_label: str, rec: dict, accent_pill: str) -> str:
     """Render an editorial recommendation card for Mood Matching or Mood Uplifting."""
-    matched_set = set(w.lower() for w in rec.get("matched_keywords", []))
-    keyword_pills = []
-    for word in rec["words"]:
-        css = "pill-blue" if word.lower() in matched_set else "pill-neutral"
-        suffix = " (matched)" if word.lower() in matched_set else ""
-        keyword_pills.append(f'<span class="pill {css}">{html.escape(word)}{suffix}</span>')
+    matched_set = {w.lower() for w in rec.get("matched_keywords", [])}
+    keyword_pills = [
+        f'<span class="pill {"pill-blue" if word.lower() in matched_set else "pill-neutral"}">'
+        f'{html.escape(word)}{" (matched)" if word.lower() in matched_set else ""}</span>'
+        for word in rec["words"]
+    ]
 
     score_key = "match_score" if mode_label == "Mood Matching" else "uplift_score"
     score_val = rec[score_key]
@@ -460,18 +460,16 @@ def main() -> None:
         # 4. Transparent Ranking Breakdown
         with st.expander("Inspect NLP Ranking Breakdown (Top 3 per Goal)"):
             tab_m, tab_u = st.tabs(["Mood Matching Scores", "Mood Uplifting Scores"])
-            with tab_m:
-                df_m = pd.DataFrame(result["all_ranked_matching"])[
-                    ["song_name", "artist_name", "emotion_category", "mean_polarity", "semantic_similarity", "match_score"]
-                ]
-                df_m.columns = ["Song", "Artist", "Category", "Mean Polarity", "TF-IDF Cosine Sim", "Match Score"]
-                st.dataframe(df_m, hide_index=True, width="stretch")
-            with tab_u:
-                df_u = pd.DataFrame(result["all_ranked_uplifting"])[
-                    ["song_name", "artist_name", "emotion_category", "mean_polarity", "semantic_similarity", "uplift_score"]
-                ]
-                df_u.columns = ["Song", "Artist", "Category", "Mean Polarity", "TF-IDF Cosine Sim", "Uplift Score"]
-                st.dataframe(df_u, hide_index=True, width="stretch")
+            for tab, key, score_col, score_label in (
+                (tab_m, "all_ranked_matching", "match_score", "Match Score"),
+                (tab_u, "all_ranked_uplifting", "uplift_score", "Uplift Score"),
+            ):
+                with tab:
+                    df_rank = pd.DataFrame(result[key])[
+                        ["song_name", "artist_name", "emotion_category", "mean_polarity", "semantic_similarity", score_col]
+                    ]
+                    df_rank.columns = ["Song", "Artist", "Category", "Mean Polarity", "TF-IDF Cosine Sim", score_label]
+                    st.dataframe(df_rank, hide_index=True, width="stretch")
 
 
 if __name__ == "__main__":

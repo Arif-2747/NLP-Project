@@ -12,7 +12,8 @@ from src.recommender import SentimentSongRecommender, GeminiExplainer
 class TestRecommender(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.recommender = SentimentSongRecommender()
+        # Force deterministic offline fallback in unit tests so CI never blocks on network calls
+        cls.recommender = SentimentSongRecommender(api_key="")
 
     def test_sentiment_analysis(self):
         neg_res = self.recommender.analyze_sentiment("I am heartbroken, crying, and feeling terrible.")
@@ -71,6 +72,10 @@ class TestRecommender(unittest.TestCase):
         self.assertIn("Fix You", exp)
         self.assertIn("Coldplay", exp)
         self.assertIn("-0.50", exp)
+
+    def test_find_matched_keywords(self):
+        matched = self.recommender.find_matched_keywords("Feeling darkness and regrets today", ["dark", "regret", "happy"])
+        self.assertEqual(matched, ["dark", "regret"])
 
     def test_empty_input_raises_error(self):
         with self.assertRaises(ValueError):

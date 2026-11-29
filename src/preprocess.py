@@ -8,7 +8,6 @@ from typing import Dict, Any, List, Tuple
 import pandas as pd
 
 
-# Default dataset path relative to project root
 DEFAULT_CSV_PATH = Path(__file__).resolve().parent.parent / "lyric_words_meaning.csv"
 
 
@@ -77,51 +76,31 @@ def load_raw_dataset(csv_path: Path = DEFAULT_CSV_PATH) -> pd.DataFrame:
 
 
 def build_song_profiles(csv_path: Path = DEFAULT_CSV_PATH) -> pd.DataFrame:
-    """
-    Extract unique semantic and sentiment profiles for each song.
-
-    Returns:
-        pd.DataFrame with one row per song, containing artist name, aggregated polarity
-        scores, unique words, meanings, rich semantic corpus, and derived emotion metadata.
-    """
+    """Extract unique semantic and sentiment profiles for each song."""
     df = load_raw_dataset(csv_path)
 
-    # Extract unique canonical annotations per song
     unique_entries = df[
         ["Song_Name", "Artist_Name", "Word", "Meaning", "Polarity_Score", "Word_Sentiment"]
     ].drop_duplicates()
 
     profiles: List[Dict[str, Any]] = []
-
-    for song_key, group in unique_entries.groupby(["Song_Name", "Artist_Name"]):
-        song_name, artist_name = str(song_key[0]), str(song_key[1])
+    for (song_key, artist_key), group in unique_entries.groupby(["Song_Name", "Artist_Name"], sort=False):
+        song_name, artist_name = str(song_key), str(artist_key)
         words = group["Word"].astype(str).tolist()
         meanings = group["Meaning"].astype(str).tolist()
-        polarities = [float(p) for p in group["Polarity_Score"].tolist()]
+        polarities = group["Polarity_Score"].astype(float).tolist()
         sentiments = group["Word_Sentiment"].astype(str).tolist()
 
-        word_meaning_pairs = [f"{w}: {m}" for w, m in zip(words, meanings)]
-
-        mean_polarity = round(sum(polarities) / len(polarities), 4)
+        num_words = len(words)
+        mean_polarity = round(sum(polarities) / num_words, 4)
         min_polarity = round(min(polarities), 4)
         max_polarity = round(max(polarities), 4)
-
-        num_words = len(words)
         pos_ratio = round(sum(1 for s in sentiments if s == "Positive") / num_words, 4)
-        neg_ratio = round(sum(1 for s in sentiments if s == "Negative") / num_words, 4)
-
-        sentiment_counts = pd.Series(sentiments).value_counts()
-        dominant_sentiment = str(sentiment_counts.index[0])
 
         emotion_category, uplifting_role = _classify_emotion_profile(
             mean_polarity, min_polarity, max_polarity, pos_ratio
         )
-
-        semantic_text = (
-            f"Song: {song_name} by {artist_name}. "
-            f"Emotion: {emotion_category}. "
-            f"Key lyric words and meanings: {', '.join(word_meaning_pairs)}."
-        )
+        word_meaning_pairs = ", ".join(f"{w}: {m}" for w, m in zip(words, meanings))
 
         profiles.append({
             "song_name": song_name,
@@ -130,20 +109,19 @@ def build_song_profiles(csv_path: Path = DEFAULT_CSV_PATH) -> pd.DataFrame:
             "min_polarity": min_polarity,
             "max_polarity": max_polarity,
             "pos_ratio": pos_ratio,
-            "neg_ratio": neg_ratio,
-            "dominant_sentiment": dominant_sentiment,
             "words": words,
             "meanings": meanings,
-            "word_meaning_pairs": word_meaning_pairs,
             "emotion_category": emotion_category,
-            "description": f"{emotion_category} — themes: {', '.join(words[:4])}.",
             "uplifting_role": uplifting_role,
-            "semantic_text": semantic_text,
+            "semantic_text": (
+                f"Song: {song_name} by {artist_name}. "
+                f"Emotion: {emotion_category}. "
+                f"Key lyric words and meanings: {word_meaning_pairs}."
+            ),
             "num_words": num_words,
         })
 
-    profile_df = pd.DataFrame(profiles).sort_values("mean_polarity").reset_index(drop=True)
-    return profile_df
+    return pd.DataFrame(profiles).sort_values("mean_polarity").reset_index(drop=True)
 
 
 if __name__ == "__main__":

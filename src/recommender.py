@@ -4,6 +4,7 @@ Combines VADER sentiment analysis, TF-IDF cosine similarity, and Google Gemini
 to recommend songs matching or uplifting the user's emotional state.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 from pathlib import Path
@@ -24,7 +25,6 @@ nltk_local_data = str(PROJECT_ROOT / "nltk_data")
 if nltk_local_data not in nltk.data.path:
     nltk.data.path.insert(0, nltk_local_data)
 
-# Load environment variables from .env file
 load_dotenv()
 
 
@@ -32,7 +32,8 @@ class GeminiExplainer:
     """Handles LLM-powered emotional reasoning using Google Gemini API."""
 
     def __init__(self, api_key: Optional[str] = None, model_name: Optional[str] = None):
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        # Honor explicit empty string so callers/tests can force offline fallback
+        self.api_key = os.getenv("GEMINI_API_KEY") if api_key is None else api_key
         self.model_name = (model_name or os.getenv("GEMINI_MODEL") or "gemini-3.8-flash").strip()
         self.client = None
         if self.api_key and self.api_key.strip() and self.api_key != "your_gemini_api_key_here":
@@ -51,12 +52,9 @@ class GeminiExplainer:
         user_input: str,
         user_sentiment: Dict[str, Any],
         song_rec: Dict[str, Any],
-        goal_type: str  # "Mood Matching" or "Mood Uplifting"
+        goal_type: str,
     ) -> str:
-        """
-        Generate natural language reasoning for the recommendation.
-        If Gemini is available, uses LLM generation; otherwise falls back to deterministic NLP explanation.
-        """
+        """Generate natural language reasoning via Gemini, falling back to NLP rules."""
         if self.client is not None:
             try:
                 prompt = (
@@ -78,22 +76,20 @@ class GeminiExplainer:
 
                 response = self.client.models.generate_content(
                     model=self.model_name,
-                    contents=prompt
+                    contents=prompt,
                 )
                 if response and response.text:
                     return response.text.strip()
             except Exception:
-                # Graceful fallback on API error / quota / sandbox block
                 pass
 
-        return self._rule_based_fallback(user_input, user_sentiment, song_rec, goal_type)
+        return self._rule_based_fallback(user_sentiment, song_rec, goal_type)
 
     def _rule_based_fallback(
         self,
-        user_input: str,
         user_sentiment: Dict[str, Any],
         song_rec: Dict[str, Any],
-        goal_type: str
+        goal_type: str,
     ) -> str:
         """Deterministic explanation fallback when LLM API is offline or unconfigured."""
         comp = user_sentiment["compound"]
@@ -118,10 +114,7 @@ class GeminiExplainer:
 
 
 class SentimentSongRecommender:
-    """
-    Main NLP Pipeline combining VADER sentiment analysis, TF-IDF cosine similarity,
-    and Gemini LLM explanation generation.
-    """
+    """NLP pipeline combining VADER sentiment, TF-IDF cosine similarity, and Gemini reasoning."""
 
     def __init__(
         self,
@@ -131,104 +124,68 @@ class SentimentSongRecommender:
     ):
         self.csv_path = csv_path
         self.profiles_df = build_song_profiles(csv_path)
+        self._song_records = self.profiles_df.to_dict("records")
+        for row in self._song_records:
+            row["_words_lower"] = [(w, w.lower()) for w in row["words"]]
 
-        # 1. Initialize NLTK VADER
         self.vader = SentimentIntensityAnalyzer()
-
-        # 2. Initialize and fit TF-IDF on song semantic text
         self.tfidf = TfidfVectorizer(
             stop_words="english",
             ngram_range=(1, 2),
-            token_pattern=r"(?u)\b\w+\b"
+            token_pattern=r"(?u)\b\w+\b",
         )
         self.song_tfidf_matrix = self.tfidf.fit_transform(self.profiles_df["semantic_text"].tolist())
-
-        # 3. Initialize Gemini Explainer
         self.explainer = GeminiExplainer(api_key=api_key, model_name=model_name)
 
     def analyze_sentiment(self, text: str) -> Dict[str, Any]:
-        """
-        Analyze sentiment of user text using NLTK VADER.
-
-        Returns:
-            Dict containing compound, pos, neg, neu scores and categorical label.
-        """
+        """Analyze sentiment of user text using NLTK VADER."""
         scores = self.vader.polarity_scores(text)
         compound = scores["compound"]
-
-        if compound >= 0.05:
-            label = "Positive"
-        elif compound <= -0.05:
-            label = "Negative"
-        else:
-            label = "Neutral"
-
+        label = "Positive" if compound >= 0.05 else ("Negative" if compound <= -0.05 else "Neutral")
         return {
             "compound": compound,
             "pos": scores["pos"],
             "neg": scores["neg"],
             "neu": scores["neu"],
-            "label": label
+            "label": label,
         }
 
     def compute_semantic_similarity(self, text: str) -> np.ndarray:
         """Compute cosine similarity between user input and all song semantic profiles."""
-        user_vector = self.tfidf.transform([text])
-        similarities = cosine_similarity(user_vector, self.song_tfidf_matrix).flatten()
-        return similarities
+        return cosine_similarity(self.tfidf.transform([text]), self.song_tfidf_matrix).flatten()
 
     def find_matched_keywords(self, text: str, song_words: List[str]) -> List[str]:
-        """Extract lyric keywords explicitly mentioned or rooted in user text."""
-        text_lower = text.lower()
-        matched = []
-        for word in song_words:
-            if re.search(rf"\b{re.escape(word.lower())}", text_lower):
-                matched.append(word)
-        return matched
+        """Extract lyric keywords whose root appears at a word boundary in user text."""
+        tokens = re.findall(r"\b\w+", text.lower())
+        return [w for w in song_words if any(t.startswith(w.lower()) for t in tokens)]
 
     def recommend(self, user_input: str) -> Dict[str, Any]:
-        """
-        End-to-end recommendation returning both Mood Matching and Mood Uplifting recommendations,
-        complete with NLP metrics and contextual reasoning.
-        """
+        """Return Mood Matching and Mood Uplifting recommendations with NLP metrics and reasoning."""
         if not user_input or not user_input.strip():
             raise ValueError("User input text cannot be empty.")
 
         user_sent = self.analyze_sentiment(user_input)
         similarities = self.compute_semantic_similarity(user_input)
         user_polarity = user_sent["compound"]
+        input_tokens = re.findall(r"\b\w+", user_input.lower())
 
-        # Target polarity for uplifting shifts progressively higher based on current mood
-        if user_polarity < -0.05:
-            target_uplift_polarity = 0.50
-        elif user_polarity <= 0.20:
-            target_uplift_polarity = 0.55
-        else:
-            target_uplift_polarity = 0.65
+        target_uplift_polarity = 0.50 if user_polarity < -0.05 else (0.55 if user_polarity <= 0.20 else 0.65)
 
         candidates = []
-        for idx, row in enumerate(self.profiles_df.to_dict("records")):
+        for idx, row in enumerate(self._song_records):
             song_polarity = float(row["mean_polarity"])
             max_polarity = float(row["max_polarity"])
             pos_ratio = float(row["pos_ratio"])
             sem_sim = float(similarities[idx])
-            matched_kw = self.find_matched_keywords(user_input, row["words"])
+            matched_kw = [w for w, wl in row["_words_lower"] if any(t.startswith(wl) for t in input_tokens)]
 
-            # 1. Mood Matching Score:
-            # Combines valence proximity with TF-IDF semantic similarity and keyword hits
-            polarity_dist = abs(user_polarity - song_polarity)
-            polarity_alignment = max(0.0, 1.0 - (polarity_dist / 2.0))
-            match_score = (0.45 * polarity_alignment) + (0.55 * sem_sim)
-            if matched_kw:
-                match_score += 0.08 * min(len(matched_kw), 3)
+            polarity_alignment = max(0.0, 1.0 - (abs(user_polarity - song_polarity) / 2.0))
+            match_score = (0.45 * polarity_alignment) + (0.55 * sem_sim) + (0.08 * min(len(matched_kw), 3))
 
-            # 2. Mood Uplifting Score (generalized across any song catalog):
-            # Targets positive valence, high positive lyric ratio, and topical relevance
             target_alignment = max(0.0, 1.0 - (abs(target_uplift_polarity - song_polarity) / 1.5))
             is_healing_bridge = song_polarity >= 0.0 and max_polarity >= 0.5 and pos_ratio >= 0.5
 
             if song_polarity < 0.0 and not is_healing_bridge:
-                # Bleak/negative songs are penalized for uplifting goal
                 uplift_score = 0.1 * max(0.0, 1.0 + song_polarity) + (0.1 * sem_sim)
             else:
                 uplift_score = (
@@ -243,20 +200,17 @@ class SentimentSongRecommender:
                 "artist_name": row["artist_name"],
                 "mean_polarity": row["mean_polarity"],
                 "emotion_category": row["emotion_category"],
-                "description": row["description"],
                 "uplifting_role": row["uplifting_role"],
                 "words": row["words"],
                 "matched_keywords": matched_kw,
                 "semantic_similarity": round(sem_sim, 4),
                 "match_score": round(match_score, 4),
-                "uplift_score": round(uplift_score, 4)
+                "uplift_score": round(uplift_score, 4),
             })
 
-        # Sort for Mood Matching (highest match_score)
         match_ranked = sorted(candidates, key=lambda x: x["match_score"], reverse=True)
         top_match = match_ranked[0]
 
-        # Sort for Mood Uplifting (always pick a distinct complementary track when feasible)
         uplift_ranked = sorted(candidates, key=lambda x: x["uplift_score"], reverse=True)
         top_uplift = uplift_ranked[0]
         if top_uplift["song_name"] == top_match["song_name"]:
@@ -265,31 +219,21 @@ class SentimentSongRecommender:
                     top_uplift = cand
                     break
 
-        match_explanation = self.explainer.explain(
-            user_input=user_input,
-            user_sentiment=user_sent,
-            song_rec=top_match,
-            goal_type="Mood Matching"
-        )
-
-        uplift_explanation = self.explainer.explain(
-            user_input=user_input,
-            user_sentiment=user_sent,
-            song_rec=top_uplift,
-            goal_type="Mood Uplifting"
-        )
+        # Run the two Gemini explanations concurrently to halve live latency
+        if self.explainer.is_available():
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                f_match = pool.submit(self.explainer.explain, user_input, user_sent, top_match, "Mood Matching")
+                f_uplift = pool.submit(self.explainer.explain, user_input, user_sent, top_uplift, "Mood Uplifting")
+                match_explanation, uplift_explanation = f_match.result(), f_uplift.result()
+        else:
+            match_explanation = self.explainer.explain(user_input, user_sent, top_match, "Mood Matching")
+            uplift_explanation = self.explainer.explain(user_input, user_sent, top_uplift, "Mood Uplifting")
 
         return {
             "user_input": user_input,
             "sentiment": user_sent,
-            "mood_match": {
-                **top_match,
-                "explanation": match_explanation
-            },
-            "mood_uplift": {
-                **top_uplift,
-                "explanation": uplift_explanation
-            },
+            "mood_match": {**top_match, "explanation": match_explanation},
+            "mood_uplift": {**top_uplift, "explanation": uplift_explanation},
             "all_ranked_matching": match_ranked[:3],
             "all_ranked_uplifting": uplift_ranked[:3],
             "llm_used": self.explainer.is_available(),
@@ -299,17 +243,7 @@ class SentimentSongRecommender:
 
 if __name__ == "__main__":
     recommender = SentimentSongRecommender()
-    sample_text = "I feel so exhausted and sad today, everything is falling apart."
-    result = recommender.recommend(sample_text)
-
-    print("\n--- NLP ANALYSIS ---")
-    print(f"Input: {result['user_input']}")
-    print(f"Sentiment: {result['sentiment']}")
-
-    print("\n--- 1. MOOD MATCHING RECOMMENDATION ---")
-    print(f"Song: {result['mood_match']['song_name']} by {result['mood_match']['artist_name']} ({result['mood_match']['emotion_category']})")
-    print(f"Explanation:\n{result['mood_match']['explanation']}")
-
-    print("\n--- 2. MOOD UPLIFTING RECOMMENDATION ---")
-    print(f"Song: {result['mood_uplift']['song_name']} by {result['mood_uplift']['artist_name']} ({result['mood_uplift']['uplifting_role']})")
-    print(f"Explanation:\n{result['mood_uplift']['explanation']}")
+    result = recommender.recommend("I feel so exhausted and sad today, everything is falling apart.")
+    print(f"\nInput: {result['user_input']}\nSentiment: {result['sentiment']}")
+    print(f"\n[Mood Matching] {result['mood_match']['song_name']} by {result['mood_match']['artist_name']}\n{result['mood_match']['explanation']}")
+    print(f"\n[Mood Uplifting] {result['mood_uplift']['song_name']} by {result['mood_uplift']['artist_name']}\n{result['mood_uplift']['explanation']}")

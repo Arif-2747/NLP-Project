@@ -303,7 +303,7 @@
       "label": "_classify_emotion_profile()",
       "file_type": "code",
       "source_file": "src/preprocess.py",
-      "source_location": "L15",
+      "source_location": "L14",
       "_origin": "ast",
       "id": "src_preprocess_classify_emotion_profile",
       "community": 1,
@@ -313,7 +313,7 @@
       "label": "load_raw_dataset()",
       "file_type": "code",
       "source_file": "src/preprocess.py",
-      "source_location": "L58",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "src_preprocess_load_raw_dataset",
       "community": 1,
@@ -323,7 +323,7 @@
       "label": "Path",
       "file_type": "code",
       "source_file": "src/preprocess.py",
-      "source_location": "L58",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "src_preprocess_py_path",
       "community": 1,
@@ -333,7 +333,7 @@
       "label": "DataFrame",
       "file_type": "code",
       "source_file": "src/preprocess.py",
-      "source_location": "L58",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "dataframe",
       "community": 1,
@@ -343,7 +343,7 @@
       "label": "build_song_profiles()",
       "file_type": "code",
       "source_file": "src/preprocess.py",
-      "source_location": "L79",
+      "source_location": "L78",
       "_origin": "ast",
       "id": "src_preprocess_build_song_profiles",
       "community": 1,
@@ -363,9 +363,9 @@
       "label": "Derive emotion category and uplifting role directly from song polarity distribut",
       "file_type": "rationale",
       "source_file": "src/preprocess.py",
-      "source_location": "L21",
+      "source_location": "L20",
       "_origin": "ast",
-      "id": "src_preprocess_rationale_21",
+      "id": "src_preprocess_rationale_20",
       "community": 1,
       "norm_label": "derive emotion category and uplifting role directly from song polarity distribut"
     },
@@ -373,21 +373,21 @@
       "label": "Load the raw CSV dataset and validate column structure.",
       "file_type": "rationale",
       "source_file": "src/preprocess.py",
-      "source_location": "L59",
+      "source_location": "L58",
       "_origin": "ast",
-      "id": "src_preprocess_rationale_59",
+      "id": "src_preprocess_rationale_58",
       "community": 1,
       "norm_label": "load the raw csv dataset and validate column structure."
     },
     {
-      "label": "Extract unique semantic and sentiment profiles for each song.      Returns:",
+      "label": "Extract unique semantic and sentiment profiles for each song.",
       "file_type": "rationale",
       "source_file": "src/preprocess.py",
-      "source_location": "L80",
+      "source_location": "L79",
       "_origin": "ast",
-      "id": "src_preprocess_rationale_80",
+      "id": "src_preprocess_rationale_79",
       "community": 1,
-      "norm_label": "extract unique semantic and sentiment profiles for each song.      returns:"
+      "norm_label": "extract unique semantic and sentiment profiles for each song."
     },
     {
       "label": "recommender.py",
@@ -423,7 +423,7 @@
       "label": ".is_available()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L45",
+      "source_location": "L46",
       "_origin": "ast",
       "id": "src_recommender_geminiexplainer_is_available",
       "community": 2,
@@ -433,7 +433,7 @@
       "label": ".explain()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L49",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "src_recommender_geminiexplainer_explain",
       "community": 2,
@@ -443,7 +443,7 @@
       "label": "Any",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L49",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "src_recommender_py_any",
       "community": 2,
@@ -453,7 +453,7 @@
       "label": "._rule_based_fallback()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L91",
+      "source_location": "L88",
       "_origin": "ast",
       "id": "src_recommender_geminiexplainer_rule_based_fallback",
       "community": 2,
@@ -463,37 +463,37 @@
       "label": "SentimentSongRecommender",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L120",
+      "source_location": "L116",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender",
-      "community": 2,
+      "community": 3,
       "norm_label": "sentimentsongrecommender"
     },
     {
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L126",
+      "source_location": "L119",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_init",
-      "community": 1,
+      "community": 3,
       "norm_label": ".__init__()"
     },
     {
       "label": "Path",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L126",
+      "source_location": "L119",
       "_origin": "ast",
       "id": "src_recommender_py_path",
-      "community": 1,
+      "community": 3,
       "norm_label": "path"
     },
     {
       "label": ".analyze_sentiment()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L149",
+      "source_location": "L140",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_analyze_sentiment",
       "community": 2,
@@ -503,27 +503,27 @@
       "label": ".compute_semantic_similarity()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L174",
+      "source_location": "L153",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_compute_semantic_similarity",
-      "community": 2,
+      "community": 4,
       "norm_label": ".compute_semantic_similarity()"
     },
     {
       "label": "ndarray",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L174",
+      "source_location": "L153",
       "_origin": "ast",
       "id": "ndarray",
-      "community": 2,
+      "community": 4,
       "norm_label": "ndarray"
     },
     {
       "label": ".find_matched_keywords()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L180",
+      "source_location": "L157",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_find_matched_keywords",
       "community": 2,
@@ -533,7 +533,7 @@
       "label": ".recommend()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L189",
+      "source_location": "L162",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_recommend",
       "community": 2,
@@ -563,81 +563,81 @@
       "label": "Check if Gemini client is configured and available.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L46",
+      "source_location": "L47",
       "_origin": "ast",
-      "id": "src_recommender_rationale_46",
+      "id": "src_recommender_rationale_47",
       "community": 2,
       "norm_label": "check if gemini client is configured and available."
     },
     {
-      "label": "Generate natural language reasoning for the recommendation.         If Gemini is",
+      "label": "Generate natural language reasoning via Gemini, falling back to NLP rules.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L56",
+      "source_location": "L57",
       "_origin": "ast",
-      "id": "src_recommender_rationale_56",
+      "id": "src_recommender_rationale_57",
       "community": 2,
-      "norm_label": "generate natural language reasoning for the recommendation.         if gemini is"
+      "norm_label": "generate natural language reasoning via gemini, falling back to nlp rules."
     },
     {
       "label": "Deterministic explanation fallback when LLM API is offline or unconfigured.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L98",
+      "source_location": "L94",
       "_origin": "ast",
-      "id": "src_recommender_rationale_98",
+      "id": "src_recommender_rationale_94",
       "community": 2,
       "norm_label": "deterministic explanation fallback when llm api is offline or unconfigured."
     },
     {
-      "label": "Main NLP Pipeline combining VADER sentiment analysis, TF-IDF cosine similarity,",
+      "label": "NLP pipeline combining VADER sentiment, TF-IDF cosine similarity, and Gemini rea",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L121",
+      "source_location": "L117",
       "_origin": "ast",
-      "id": "src_recommender_rationale_121",
-      "community": 2,
-      "norm_label": "main nlp pipeline combining vader sentiment analysis, tf-idf cosine similarity,"
+      "id": "src_recommender_rationale_117",
+      "community": 3,
+      "norm_label": "nlp pipeline combining vader sentiment, tf-idf cosine similarity, and gemini rea"
     },
     {
-      "label": "Analyze sentiment of user text using NLTK VADER.          Returns:             D",
+      "label": "Analyze sentiment of user text using NLTK VADER.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L150",
+      "source_location": "L141",
       "_origin": "ast",
-      "id": "src_recommender_rationale_150",
+      "id": "src_recommender_rationale_141",
       "community": 2,
-      "norm_label": "analyze sentiment of user text using nltk vader.          returns:             d"
+      "norm_label": "analyze sentiment of user text using nltk vader."
     },
     {
       "label": "Compute cosine similarity between user input and all song semantic profiles.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L175",
+      "source_location": "L154",
       "_origin": "ast",
-      "id": "src_recommender_rationale_175",
-      "community": 2,
+      "id": "src_recommender_rationale_154",
+      "community": 4,
       "norm_label": "compute cosine similarity between user input and all song semantic profiles."
     },
     {
-      "label": "Extract lyric keywords explicitly mentioned or rooted in user text.",
+      "label": "Extract lyric keywords whose root appears at a word boundary in user text.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L181",
+      "source_location": "L158",
       "_origin": "ast",
-      "id": "src_recommender_rationale_181",
+      "id": "src_recommender_rationale_158",
       "community": 2,
-      "norm_label": "extract lyric keywords explicitly mentioned or rooted in user text."
+      "norm_label": "extract lyric keywords whose root appears at a word boundary in user text."
     },
     {
-      "label": "End-to-end recommendation returning both Mood Matching and Mood Uplifting recomm",
+      "label": "Return Mood Matching and Mood Uplifting recommendations with NLP metrics and rea",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L190",
+      "source_location": "L163",
       "_origin": "ast",
-      "id": "src_recommender_rationale_190",
+      "id": "src_recommender_rationale_163",
       "community": 2,
-      "norm_label": "end-to-end recommendation returning both mood matching and mood uplifting recomm"
+      "norm_label": "return mood matching and mood uplifting recommendations with nlp metrics and rea"
     },
     {
       "label": "__init__.py",
@@ -806,14 +806,14 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_setupclass",
-      "community": 2,
+      "community": 3,
       "norm_label": ".setupclass()"
     },
     {
       "label": ".test_sentiment_analysis()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L17",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_sentiment_analysis",
       "community": 3,
@@ -823,7 +823,7 @@
       "label": ".test_semantic_similarity()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L26",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_semantic_similarity",
       "community": 3,
@@ -833,7 +833,7 @@
       "label": ".test_mood_matching_sad_input()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L31",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_mood_matching_sad_input",
       "community": 3,
@@ -843,7 +843,7 @@
       "label": ".test_mood_uplifting_sad_input()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L38",
+      "source_location": "L39",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_mood_uplifting_sad_input",
       "community": 3,
@@ -853,7 +853,7 @@
       "label": ".test_high_energy_input()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L45",
+      "source_location": "L46",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_high_energy_input",
       "community": 3,
@@ -863,17 +863,27 @@
       "label": ".test_gemini_fallback()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L53",
+      "source_location": "L54",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_gemini_fallback",
       "community": 3,
       "norm_label": ".test_gemini_fallback()"
     },
     {
+      "label": ".test_find_matched_keywords()",
+      "file_type": "code",
+      "source_file": "tests/test_recommender.py",
+      "source_location": "L76",
+      "_origin": "ast",
+      "id": "tests_test_recommender_testrecommender_test_find_matched_keywords",
+      "community": 3,
+      "norm_label": ".test_find_matched_keywords()"
+    },
+    {
       "label": ".test_empty_input_raises_error()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L75",
+      "source_location": "L80",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_empty_input_raises_error",
       "community": 3,
@@ -2685,9 +2695,9 @@
       "source_file": "src/preprocess.py",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_preprocess",
-      "target": "src_preprocess_classify_emotion_profile",
-      "confidence_score": 1.0
+      "target": "src_preprocess_classify_emotion_profile"
     },
     {
       "relation": "contains",
@@ -2738,17 +2748,17 @@
       "source_file": "src/preprocess.py",
       "source_location": "L116",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_preprocess_build_song_profiles",
-      "target": "src_preprocess_classify_emotion_profile",
-      "confidence_score": 1.0
+      "target": "src_preprocess_classify_emotion_profile"
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/preprocess.py",
-      "source_location": "L21",
+      "source_location": "L20",
       "weight": 1.0,
-      "source": "src_preprocess_rationale_21",
+      "source": "src_preprocess_rationale_20",
       "target": "src_preprocess_classify_emotion_profile",
       "confidence_score": 1.0
     },
@@ -2800,9 +2810,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/preprocess.py",
-      "source_location": "L59",
+      "source_location": "L58",
       "weight": 1.0,
-      "source": "src_preprocess_rationale_59",
+      "source": "src_preprocess_rationale_58",
       "target": "src_preprocess_load_raw_dataset",
       "confidence_score": 1.0
     },
@@ -2865,9 +2875,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/preprocess.py",
-      "source_location": "L80",
+      "source_location": "L79",
       "weight": 1.0,
-      "source": "src_preprocess_rationale_80",
+      "source": "src_preprocess_rationale_79",
       "target": "src_preprocess_build_song_profiles",
       "confidence_score": 1.0
     },
@@ -3130,11 +3140,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_recommender_rationale_46",
-      "target": "src_recommender_geminiexplainer_is_available"
+      "source": "src_recommender_rationale_47",
+      "target": "src_recommender_geminiexplainer_is_available",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -3173,11 +3183,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_recommender_rationale_56",
-      "target": "src_recommender_geminiexplainer_explain"
+      "source": "src_recommender_rationale_57",
+      "target": "src_recommender_geminiexplainer_explain",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -3227,21 +3237,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L98",
+      "source_location": "L94",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_recommender_rationale_98",
-      "target": "src_recommender_geminiexplainer_rule_based_fallback"
+      "source": "src_recommender_rationale_94",
+      "target": "src_recommender_geminiexplainer_rule_based_fallback",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L121",
+      "source_location": "L117",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_recommender_rationale_121",
-      "target": "src_recommender_sentimentsongrecommender"
+      "source": "src_recommender_rationale_117",
+      "target": "src_recommender_sentimentsongrecommender",
+      "confidence_score": 1.0
     },
     {
       "relation": "method",
@@ -3351,11 +3361,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L150",
+      "source_location": "L141",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_recommender_rationale_150",
-      "target": "src_recommender_sentimentsongrecommender_analyze_sentiment"
+      "source": "src_recommender_rationale_141",
+      "target": "src_recommender_sentimentsongrecommender_analyze_sentiment",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -3383,11 +3393,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L175",
+      "source_location": "L154",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_recommender_rationale_175",
-      "target": "src_recommender_sentimentsongrecommender_compute_semantic_similarity"
+      "source": "src_recommender_rationale_154",
+      "target": "src_recommender_sentimentsongrecommender_compute_semantic_similarity",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -3415,11 +3425,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L181",
+      "source_location": "L158",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_recommender_rationale_181",
-      "target": "src_recommender_sentimentsongrecommender_find_matched_keywords"
+      "source": "src_recommender_rationale_158",
+      "target": "src_recommender_sentimentsongrecommender_find_matched_keywords",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -3458,9 +3468,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L190",
+      "source_location": "L163",
       "weight": 1.0,
-      "source": "src_recommender_rationale_190",
+      "source": "src_recommender_rationale_163",
       "target": "src_recommender_sentimentsongrecommender_recommend",
       "confidence_score": 1.0
     },
@@ -3695,6 +3705,16 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_recommender.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "tests_test_recommender_testrecommender",
+      "target": "tests_test_recommender_testrecommender_test_find_matched_keywords",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_recommender.py",
       "source_location": "L54",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3757,9 +3777,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history",
-      "target": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "confidence_score": 1.0
+      "target": "chat_history_sentiment_based_song_recommender_system_nlp_project"
     },
     {
       "relation": "contains",
@@ -3767,9 +3787,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_complete_conversation_stage_by_stage_engineering_log",
-      "confidence_score": 1.0
+      "target": "chat_history_complete_conversation_stage_by_stage_engineering_log"
     },
     {
       "relation": "contains",
@@ -3777,9 +3797,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1"
     },
     {
       "relation": "contains",
@@ -3787,9 +3807,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L107",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_2_scope_confirmation_data_preprocessing_stage_2",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_2_scope_confirmation_data_preprocessing_stage_2"
     },
     {
       "relation": "contains",
@@ -3797,9 +3817,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L172",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_3_initial_chat_history_export_request",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_3_initial_chat_history_export_request"
     },
     {
       "relation": "contains",
@@ -3807,9 +3827,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L204",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_4_architectural_pivot_adding_gemini_llm_reasoning_layer",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_4_architectural_pivot_adding_gemini_llm_reasoning_layer"
     },
     {
       "relation": "contains",
@@ -3817,9 +3837,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L280",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_5_confirmation_of_gemini_api_stage_3_implementation",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_5_confirmation_of_gemini_api_stage_3_implementation"
     },
     {
       "relation": "contains",
@@ -3827,9 +3847,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L358",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_6_complete_chat_log_export_with_timestamps",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_6_complete_chat_log_export_with_timestamps"
     },
     {
       "relation": "contains",
@@ -3837,9 +3857,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L381",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_7_stage_4_execution_diagnostics_resolution_gemini_3_8_flash_configuration",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_7_stage_4_execution_diagnostics_resolution_gemini_3_8_flash_configuration"
     },
     {
       "relation": "contains",
@@ -3847,9 +3867,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L401",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_8_stage_5_final_documentation_project_wrap_up",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_8_stage_5_final_documentation_project_wrap_up"
     },
     {
       "relation": "contains",
@@ -3857,9 +3877,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L420",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_sentiment_based_song_recommender_system_nlp_project",
-      "target": "chat_history_turn_9_dataset_upgrade_lyric_words_meaning_csv_125_songs_102_artists",
-      "confidence_score": 1.0
+      "target": "chat_history_turn_9_dataset_upgrade_lyric_words_meaning_csv_125_songs_102_artists"
     },
     {
       "relation": "contains",
@@ -3867,9 +3887,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1",
-      "target": "chat_history_architectural_design_nlp_approach_karpathy_guidelines_simplicity_first",
-      "confidence_score": 1.0
+      "target": "chat_history_architectural_design_nlp_approach_karpathy_guidelines_simplicity_first"
     },
     {
       "relation": "contains",
@@ -3877,9 +3897,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1",
-      "target": "chat_history_assistant_response",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response"
     },
     {
       "relation": "contains",
@@ -3887,9 +3907,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1",
-      "target": "chat_history_proposed_multi_stage_roadmap",
-      "confidence_score": 1.0
+      "target": "chat_history_proposed_multi_stage_roadmap"
     },
     {
       "relation": "contains",
@@ -3897,9 +3917,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L87",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1",
-      "target": "chat_history_questions_for_confirmation_stage_1",
-      "confidence_score": 1.0
+      "target": "chat_history_questions_for_confirmation_stage_1"
     },
     {
       "relation": "contains",
@@ -3907,9 +3927,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1",
-      "target": "chat_history_stage_1_workspace_dataset_discovery_findings",
-      "confidence_score": 1.0
+      "target": "chat_history_stage_1_workspace_dataset_discovery_findings"
     },
     {
       "relation": "contains",
@@ -3917,9 +3937,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_1_project_initiation_dataset_discovery_stage_1",
-      "target": "chat_history_user_request",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request"
     },
     {
       "relation": "contains",
@@ -3927,9 +3947,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_stage_1_workspace_dataset_discovery_findings",
-      "target": "chat_history_song_mood_theme_breakdown",
-      "confidence_score": 1.0
+      "target": "chat_history_song_mood_theme_breakdown"
     },
     {
       "relation": "contains",
@@ -3937,9 +3957,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L118",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_2_scope_confirmation_data_preprocessing_stage_2",
-      "target": "chat_history_assistant_response_118",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_118"
     },
     {
       "relation": "contains",
@@ -3947,9 +3967,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L166",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_2_scope_confirmation_data_preprocessing_stage_2",
-      "target": "chat_history_confirmation_request",
-      "confidence_score": 1.0
+      "target": "chat_history_confirmation_request"
     },
     {
       "relation": "contains",
@@ -3957,9 +3977,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L151",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_2_scope_confirmation_data_preprocessing_stage_2",
-      "target": "chat_history_plan_for_stage_3_core_nlp_recommendation_engine",
-      "confidence_score": 1.0
+      "target": "chat_history_plan_for_stage_3_core_nlp_recommendation_engine"
     },
     {
       "relation": "contains",
@@ -3967,9 +3987,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_2_scope_confirmation_data_preprocessing_stage_2",
-      "target": "chat_history_stage_2_complete_data_preprocessing_song_profile_construction",
-      "confidence_score": 1.0
+      "target": "chat_history_stage_2_complete_data_preprocessing_song_profile_construction"
     },
     {
       "relation": "contains",
@@ -3977,9 +3997,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L109",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_2_scope_confirmation_data_preprocessing_stage_2",
-      "target": "chat_history_user_request_109",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_109"
     },
     {
       "relation": "contains",
@@ -3987,9 +4007,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L136",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_stage_2_complete_data_preprocessing_song_profile_construction",
-      "target": "chat_history_generated_song_profiles",
-      "confidence_score": 1.0
+      "target": "chat_history_generated_song_profiles"
     },
     {
       "relation": "contains",
@@ -3997,9 +4017,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L125",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_stage_2_complete_data_preprocessing_song_profile_construction",
-      "target": "chat_history_what_was_built",
-      "confidence_score": 1.0
+      "target": "chat_history_what_was_built"
     },
     {
       "relation": "contains",
@@ -4007,9 +4027,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L181",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_3_initial_chat_history_export_request",
-      "target": "chat_history_assistant_response_181",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_181"
     },
     {
       "relation": "contains",
@@ -4017,9 +4037,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L193",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_3_initial_chat_history_export_request",
-      "target": "chat_history_ready_for_stage_3",
-      "confidence_score": 1.0
+      "target": "chat_history_ready_for_stage_3"
     },
     {
       "relation": "contains",
@@ -4027,9 +4047,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L174",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_3_initial_chat_history_export_request",
-      "target": "chat_history_user_request_174",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_174"
     },
     {
       "relation": "contains",
@@ -4037,9 +4057,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L222",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_4_architectural_pivot_adding_gemini_llm_reasoning_layer",
-      "target": "chat_history_1_hybrid_pipeline_architecture",
-      "confidence_score": 1.0
+      "target": "chat_history_1_hybrid_pipeline_architecture"
     },
     {
       "relation": "contains",
@@ -4047,9 +4067,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L255",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_4_architectural_pivot_adding_gemini_llm_reasoning_layer",
-      "target": "chat_history_2_implementation_plan_for_stage_3",
-      "confidence_score": 1.0
+      "target": "chat_history_2_implementation_plan_for_stage_3"
     },
     {
       "relation": "contains",
@@ -4057,9 +4077,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L213",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_4_architectural_pivot_adding_gemini_llm_reasoning_layer",
-      "target": "chat_history_assistant_response_213",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_213"
     },
     {
       "relation": "contains",
@@ -4067,9 +4087,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L272",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_4_architectural_pivot_adding_gemini_llm_reasoning_layer",
-      "target": "chat_history_confirmation_request_272",
-      "confidence_score": 1.0
+      "target": "chat_history_confirmation_request_272"
     },
     {
       "relation": "contains",
@@ -4077,9 +4097,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L206",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_4_architectural_pivot_adding_gemini_llm_reasoning_layer",
-      "target": "chat_history_user_request_206",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_206"
     },
     {
       "relation": "contains",
@@ -4087,9 +4107,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L289",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_5_confirmation_of_gemini_api_stage_3_implementation",
-      "target": "chat_history_assistant_response_289",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_289"
     },
     {
       "relation": "contains",
@@ -4097,9 +4117,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L352",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_5_confirmation_of_gemini_api_stage_3_implementation",
-      "target": "chat_history_confirmation_request_352",
-      "confidence_score": 1.0
+      "target": "chat_history_confirmation_request_352"
     },
     {
       "relation": "contains",
@@ -4107,9 +4127,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L339",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_5_confirmation_of_gemini_api_stage_3_implementation",
-      "target": "chat_history_plan_for_stage_4_interactive_frontend_interface",
-      "confidence_score": 1.0
+      "target": "chat_history_plan_for_stage_4_interactive_frontend_interface"
     },
     {
       "relation": "contains",
@@ -4117,9 +4137,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L292",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_5_confirmation_of_gemini_api_stage_3_implementation",
-      "target": "chat_history_stage_3_complete_core_nlp_engine_gemini_llm_reasoning_layer",
-      "confidence_score": 1.0
+      "target": "chat_history_stage_3_complete_core_nlp_engine_gemini_llm_reasoning_layer"
     },
     {
       "relation": "contains",
@@ -4127,9 +4147,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L282",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_5_confirmation_of_gemini_api_stage_3_implementation",
-      "target": "chat_history_user_request_282",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_282"
     },
     {
       "relation": "contains",
@@ -4137,9 +4157,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L298",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_stage_3_complete_core_nlp_engine_gemini_llm_reasoning_layer",
-      "target": "chat_history_1_what_was_built",
-      "confidence_score": 1.0
+      "target": "chat_history_1_what_was_built"
     },
     {
       "relation": "contains",
@@ -4147,9 +4167,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L319",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_stage_3_complete_core_nlp_engine_gemini_llm_reasoning_layer",
-      "target": "chat_history_2_verification_results",
-      "confidence_score": 1.0
+      "target": "chat_history_2_verification_results"
     },
     {
       "relation": "contains",
@@ -4157,9 +4177,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L327",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_stage_3_complete_core_nlp_engine_gemini_llm_reasoning_layer",
-      "target": "chat_history_live_pipeline_verification_examples",
-      "confidence_score": 1.0
+      "target": "chat_history_live_pipeline_verification_examples"
     },
     {
       "relation": "contains",
@@ -4167,9 +4187,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L367",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_6_complete_chat_log_export_with_timestamps",
-      "target": "chat_history_assistant_response_367",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_367"
     },
     {
       "relation": "contains",
@@ -4177,9 +4197,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L372",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_6_complete_chat_log_export_with_timestamps",
-      "target": "chat_history_summary_of_stages_completed_so_far",
-      "confidence_score": 1.0
+      "target": "chat_history_summary_of_stages_completed_so_far"
     },
     {
       "relation": "contains",
@@ -4187,9 +4207,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L360",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_6_complete_chat_log_export_with_timestamps",
-      "target": "chat_history_user_request_360",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_360"
     },
     {
       "relation": "contains",
@@ -4197,9 +4217,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L390",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_7_stage_4_execution_diagnostics_resolution_gemini_3_8_flash_configuration",
-      "target": "chat_history_assistant_response_390",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_390"
     },
     {
       "relation": "contains",
@@ -4207,9 +4227,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L383",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_7_stage_4_execution_diagnostics_resolution_gemini_3_8_flash_configuration",
-      "target": "chat_history_user_request_383",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_383"
     },
     {
       "relation": "contains",
@@ -4217,9 +4237,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L410",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_8_stage_5_final_documentation_project_wrap_up",
-      "target": "chat_history_assistant_response_410",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_410"
     },
     {
       "relation": "contains",
@@ -4227,9 +4247,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L403",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_8_stage_5_final_documentation_project_wrap_up",
-      "target": "chat_history_user_request_403",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_403"
     },
     {
       "relation": "contains",
@@ -4237,9 +4257,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L429",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_9_dataset_upgrade_lyric_words_meaning_csv_125_songs_102_artists",
-      "target": "chat_history_assistant_response_429",
-      "confidence_score": 1.0
+      "target": "chat_history_assistant_response_429"
     },
     {
       "relation": "contains",
@@ -4247,9 +4267,9 @@
       "source_file": "CHAT_HISTORY.md",
       "source_location": "L422",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chat_history_turn_9_dataset_upgrade_lyric_words_meaning_csv_125_songs_102_artists",
-      "target": "chat_history_user_request_422",
-      "confidence_score": 1.0
+      "target": "chat_history_user_request_422"
     },
     {
       "relation": "contains",
@@ -4257,9 +4277,9 @@
       "source_file": "README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm",
-      "confidence_score": 1.0
+      "target": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm"
     },
     {
       "relation": "contains",
@@ -4267,9 +4287,9 @@
       "source_file": "README.md",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm",
-      "target": "readme_1_architecture_overview",
-      "confidence_score": 1.0
+      "target": "readme_1_architecture_overview"
     },
     {
       "relation": "contains",
@@ -4277,9 +4297,9 @@
       "source_file": "README.md",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm",
-      "target": "readme_2_dataset_emotion_spectrum_summary",
-      "confidence_score": 1.0
+      "target": "readme_2_dataset_emotion_spectrum_summary"
     },
     {
       "relation": "contains",
@@ -4287,9 +4307,9 @@
       "source_file": "README.md",
       "source_location": "L40",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm",
-      "target": "readme_3_project_structure",
-      "confidence_score": 1.0
+      "target": "readme_3_project_structure"
     },
     {
       "relation": "contains",
@@ -4297,9 +4317,9 @@
       "source_file": "README.md",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm",
-      "target": "readme_4_setup_configuration",
-      "confidence_score": 1.0
+      "target": "readme_4_setup_configuration"
     },
     {
       "relation": "contains",
@@ -4307,9 +4327,9 @@
       "source_file": "README.md",
       "source_location": "L92",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm",
-      "target": "readme_5_running_the_application",
-      "confidence_score": 1.0
+      "target": "readme_5_running_the_application"
     },
     {
       "relation": "contains",
@@ -4317,9 +4337,9 @@
       "source_file": "README.md",
       "source_location": "L117",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_sentiment_based_song_recommender_system_nlp_gemini_llm",
-      "target": "readme_6_running_tests",
-      "confidence_score": 1.0
+      "target": "readme_6_running_tests"
     },
     {
       "relation": "contains",
@@ -4327,9 +4347,9 @@
       "source_file": "README.md",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_4_setup_configuration",
-      "target": "readme_step_1_python_environment",
-      "confidence_score": 1.0
+      "target": "readme_step_1_python_environment"
     },
     {
       "relation": "contains",
@@ -4337,9 +4357,9 @@
       "source_file": "README.md",
       "source_location": "L80",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_4_setup_configuration",
-      "target": "readme_step_2_configure_gemini_api_key_in_env",
-      "confidence_score": 1.0
+      "target": "readme_step_2_configure_gemini_api_key_in_env"
     },
     {
       "relation": "contains",
@@ -4347,9 +4367,9 @@
       "source_file": "README.md",
       "source_location": "L104",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_5_running_the_application",
-      "target": "readme_command_line_interface_cli",
-      "confidence_score": 1.0
+      "target": "readme_command_line_interface_cli"
     },
     {
       "relation": "contains",
@@ -4357,9 +4377,9 @@
       "source_file": "README.md",
       "source_location": "L94",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_5_running_the_application",
-      "target": "readme_streamlit_web_app",
-      "confidence_score": 1.0
+      "target": "readme_streamlit_web_app"
     },
     {
       "relation": "contains",
@@ -4367,9 +4387,9 @@
       "source_file": "graphify-out/memory/query_20261125_185402_trace_each_and_everything_possible_across_the_proj.md",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj",
-      "target": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_q_trace_each_and_everything_possible_across_the_project_graph",
-      "confidence_score": 1.0
+      "target": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_q_trace_each_and_everything_possible_across_the_project_graph"
     },
     {
       "relation": "contains",
@@ -4377,9 +4397,9 @@
       "source_file": "graphify-out/memory/query_20261125_185402_trace_each_and_everything_possible_across_the_proj.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_q_trace_each_and_everything_possible_across_the_project_graph",
-      "target": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_answer",
-      "confidence_score": 1.0
+      "target": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_answer"
     },
     {
       "relation": "contains",
@@ -4387,9 +4407,9 @@
       "source_file": "graphify-out/memory/query_20261125_185402_trace_each_and_everything_possible_across_the_proj.md",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_q_trace_each_and_everything_possible_across_the_project_graph",
-      "target": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_source_nodes",
-      "confidence_score": 1.0
+      "target": "memory_query_20261125_185402_trace_each_and_everything_possible_across_the_proj_source_nodes"
     },
     {
       "relation": "references",
@@ -4964,5 +4984,5 @@
       "source_file": "README.md"
     }
   ],
-  "built_at_commit": "361da9a3af57ef2db0b9e55d0f3ec0a446278165"
+  "built_at_commit": "d822ebb9051f0631efe17b11a3a6aeb23cd38b25"
 }
