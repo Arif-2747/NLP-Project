@@ -5,15 +5,17 @@ to recommend songs matching or uplifting the user's emotional state.
 """
 
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import os
 import re
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 
 import numpy as np
 from dotenv import load_dotenv
 import nltk
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
+from nltk.stem import PorterStemmer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -27,6 +29,9 @@ if nltk_local_data not in nltk.data.path:
 
 load_dotenv()
 
+# Stems are reused across every query, so cache them
+_stem = lru_cache(maxsize=None)(PorterStemmer().stem)
+
 
 class GeminiExplainer:
     """Handles LLM-powered emotional reasoning using Google Gemini API."""
@@ -39,7 +44,12 @@ class GeminiExplainer:
         if self.api_key and self.api_key.strip() and self.api_key != "your_gemini_api_key_here":
             try:
                 from google import genai
-                self.client = genai.Client(api_key=self.api_key.strip())
+                from google.genai import types
+                # 30 s cap so a stalled request cannot freeze the UI
+                self.client = genai.Client(
+                    api_key=self.api_key.strip(),
+                    http_options=types.HttpOptions(timeout=30_000),
+                )
             except Exception:
                 self.client = None
 
@@ -53,8 +63,9 @@ class GeminiExplainer:
         user_sentiment: Dict[str, Any],
         song_rec: Dict[str, Any],
         goal_type: str,
-    ) -> str:
-        """Generate natural language reasoning via Gemini, falling back to NLP rules."""
+    ) -> Tuple[str, Optional[str]]:
+        """Return (explanation, error). error is None only when Gemini produced the text."""
+        error = "Gemini not configured"
         if self.client is not None:
             try:
                 prompt = (
@@ -79,11 +90,12 @@ class GeminiExplainer:
                     contents=prompt,
                 )
                 if response and response.text:
-                    return response.text.strip()
-            except Exception:
-                pass
+                    return response.text.strip(), None
+                error = "Gemini returned an empty response"
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"[:200]
 
-        return self._rule_based_fallback(user_sentiment, song_rec, goal_type)
+        return self._rule_based_fallback(user_sentiment, song_rec, goal_type), error
 
     def _rule_based_fallback(
         self,
@@ -125,8 +137,6 @@ class SentimentSongRecommender:
         self.csv_path = csv_path
         self.profiles_df = build_song_profiles(csv_path)
         self._song_records = self.profiles_df.to_dict("records")
-        for row in self._song_records:
-            row["_words_lower"] = [(w, w.lower()) for w in row["words"]]
 
         self.vader = SentimentIntensityAnalyzer()
         self.tfidf = TfidfVectorizer(
@@ -155,9 +165,9 @@ class SentimentSongRecommender:
         return cosine_similarity(self.tfidf.transform([text]), self.song_tfidf_matrix).flatten()
 
     def find_matched_keywords(self, text: str, song_words: List[str]) -> List[str]:
-        """Extract lyric keywords whose root appears at a word boundary in user text."""
-        tokens = re.findall(r"\b\w+", text.lower())
-        return [w for w in song_words if any(t.startswith(w.lower()) for t in tokens)]
+        """Return lyric keywords sharing a Porter stem with a user token (sadness -> sad, but good != go)."""
+        stems = {_stem(t) for t in re.findall(r"\w+", text.lower())}
+        return [w for w in song_words if _stem(w.lower()) in stems]
 
     def recommend(self, user_input: str) -> Dict[str, Any]:
         """Return Mood Matching and Mood Uplifting recommendations with NLP metrics and reasoning."""
@@ -167,25 +177,22 @@ class SentimentSongRecommender:
         user_sent = self.analyze_sentiment(user_input)
         similarities = self.compute_semantic_similarity(user_input)
         user_polarity = user_sent["compound"]
-        input_tokens = re.findall(r"\b\w+", user_input.lower())
+        user_stems = {_stem(t) for t in re.findall(r"\w+", user_input.lower())}
 
         target_uplift_polarity = 0.50 if user_polarity < -0.05 else (0.55 if user_polarity <= 0.20 else 0.65)
 
         candidates = []
         for idx, row in enumerate(self._song_records):
             song_polarity = float(row["mean_polarity"])
-            max_polarity = float(row["max_polarity"])
             pos_ratio = float(row["pos_ratio"])
             sem_sim = float(similarities[idx])
-            matched_kw = [w for w, wl in row["_words_lower"] if any(t.startswith(wl) for t in input_tokens)]
+            matched_kw = [w for w in row["words"] if _stem(w.lower()) in user_stems]
 
             polarity_alignment = max(0.0, 1.0 - (abs(user_polarity - song_polarity) / 2.0))
             match_score = (0.45 * polarity_alignment) + (0.55 * sem_sim) + (0.08 * min(len(matched_kw), 3))
 
             target_alignment = max(0.0, 1.0 - (abs(target_uplift_polarity - song_polarity) / 1.5))
-            is_healing_bridge = song_polarity >= 0.0 and max_polarity >= 0.5 and pos_ratio >= 0.5
-
-            if song_polarity < 0.0 and not is_healing_bridge:
+            if song_polarity < 0.0:
                 uplift_score = 0.1 * max(0.0, 1.0 + song_polarity) + (0.1 * sem_sim)
             else:
                 uplift_score = (
@@ -224,10 +231,14 @@ class SentimentSongRecommender:
             with ThreadPoolExecutor(max_workers=2) as pool:
                 f_match = pool.submit(self.explainer.explain, user_input, user_sent, top_match, "Mood Matching")
                 f_uplift = pool.submit(self.explainer.explain, user_input, user_sent, top_uplift, "Mood Uplifting")
-                match_explanation, uplift_explanation = f_match.result(), f_uplift.result()
+                (match_explanation, match_err), (uplift_explanation, uplift_err) = f_match.result(), f_uplift.result()
         else:
-            match_explanation = self.explainer.explain(user_input, user_sent, top_match, "Mood Matching")
-            uplift_explanation = self.explainer.explain(user_input, user_sent, top_uplift, "Mood Uplifting")
+            match_explanation, match_err = self.explainer.explain(user_input, user_sent, top_match, "Mood Matching")
+            uplift_explanation, uplift_err = self.explainer.explain(user_input, user_sent, top_uplift, "Mood Uplifting")
+
+        # Report Gemini as used only when it actually wrote both explanations
+        llm_used = match_err is None and uplift_err is None
+        llm_error = (match_err or uplift_err) if self.explainer.is_available() else None
 
         return {
             "user_input": user_input,
@@ -236,7 +247,8 @@ class SentimentSongRecommender:
             "mood_uplift": {**top_uplift, "explanation": uplift_explanation},
             "all_ranked_matching": match_ranked[:3],
             "all_ranked_uplifting": uplift_ranked[:3],
-            "llm_used": self.explainer.is_available(),
+            "llm_used": llm_used,
+            "llm_error": llm_error,
             "llm_model": self.explainer.model_name,
         }
 

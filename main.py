@@ -15,7 +15,12 @@ def format_recommendation(result: Dict[str, Any]) -> str:
     sent = result["sentiment"]
     match = result["mood_match"]
     uplift = result["mood_uplift"]
-    engine = f"Gemini LLM ({result.get('llm_model', 'gemini-3.8-flash')})" if result["llm_used"] else "Deterministic NLP Fallback"
+    if result["llm_used"]:
+        engine = f"Gemini LLM ({result['llm_model']})"
+    elif result.get("llm_error"):
+        engine = f"Deterministic NLP Fallback (Gemini failed: {result['llm_error']})"
+    else:
+        engine = "Deterministic NLP Fallback"
 
     lines = [
         "",
@@ -45,12 +50,13 @@ def format_recommendation(result: Dict[str, Any]) -> str:
 
 def run_cli(text: Optional[str] = None) -> int:
     """Run CLI in one-shot mode if `text` is provided, else start interactive prompt."""
+    if text is not None and not text.strip():
+        print("Error: --text input cannot be empty.", file=sys.stderr)
+        return 1
+
     recommender = SentimentSongRecommender()
 
     if text is not None:
-        if not text.strip():
-            print("Error: --text input cannot be empty.", file=sys.stderr)
-            return 1
         result = recommender.recommend(text)
         print(format_recommendation(result))
         return 0

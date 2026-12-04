@@ -1,9 +1,11 @@
 """Verification tests for Stage 4 CLI (main.py) and Streamlit frontend (app.py)."""
 import io
+import os
 import sys
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -14,7 +16,7 @@ from main import run_cli
 class TestCLI(unittest.TestCase):
     def test_one_shot_cli_valid(self):
         buf = io.StringIO()
-        with redirect_stdout(buf):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}), redirect_stdout(buf):
             code = run_cli("I feel heartbroken and exhausted today.")
         output = buf.getvalue()
         self.assertEqual(code, 0)
@@ -31,6 +33,13 @@ class TestCLI(unittest.TestCase):
 
 
 class TestStreamlitFrontend(unittest.TestCase):
+    def setUp(self):
+        self._env_patch = patch.dict(os.environ, {"GEMINI_API_KEY": ""})
+        self._env_patch.start()
+
+    def tearDown(self):
+        self._env_patch.stop()
+
     def test_initial_render_and_recommendation_flow(self):
         app_path = str(Path(__file__).resolve().parent.parent / "app.py")
         at = AppTest.from_file(app_path, default_timeout=20)

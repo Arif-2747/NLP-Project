@@ -350,7 +350,7 @@ def main() -> None:
         model_label = html.escape(recommender.explainer.model_name)
 
         status_pill = (
-            f'<span class="pill pill-pos">Gemini Active ({model_label})</span>'
+            f'<span class="pill pill-pos">Gemini Configured ({model_label})</span>'
             if llm_active
             else '<span class="pill pill-amber">Deterministic NLP Fallback</span>'
         )
@@ -420,7 +420,9 @@ def main() -> None:
         sent = result["sentiment"]
         match = result["mood_match"]
         uplift = result["mood_uplift"]
-        engine_label = html.escape(result.get("llm_model", "Gemini")) if result["llm_used"] else "NLP Fallback"
+        engine_label = html.escape(result["llm_model"]) if result["llm_used"] else "NLP Fallback"
+        if result.get("llm_error"):
+            st.warning(f"Gemini call failed, so the explanations below are NLP fallbacks. Reason: {result['llm_error']}")
 
         # 1. NLP Telemetry Strip
         st.markdown(

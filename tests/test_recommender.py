@@ -55,7 +55,7 @@ class TestRecommender(unittest.TestCase):
         explainer = GeminiExplainer(api_key="your_gemini_api_key_here", model_name="gemini-3.8-flash")
         self.assertFalse(explainer.is_available())
         self.assertEqual(explainer.model_name, "gemini-3.8-flash")
-        exp = explainer.explain(
+        exp, err = explainer.explain(
             user_input="Feeling tired",
             user_sentiment={"compound": -0.5, "label": "Negative"},
             song_rec={
@@ -69,13 +69,38 @@ class TestRecommender(unittest.TestCase):
             },
             goal_type="Mood Uplifting"
         )
+        self.assertIsNotNone(err)
         self.assertIn("Fix You", exp)
         self.assertIn("Coldplay", exp)
         self.assertIn("-0.50", exp)
 
     def test_find_matched_keywords(self):
-        matched = self.recommender.find_matched_keywords("Feeling darkness and regrets today", ["dark", "regret", "happy"])
+        matched = self.recommender.find_matched_keywords(
+            "I made goals about darkness and regrets today",
+            ["mad", "go", "dark", "regret", "happy"],
+        )
+        # Short words ('mad', 'go') must not false-match 'made'/'goals'
         self.assertEqual(matched, ["dark", "regret"])
+        # Stem match, not prefix: "good" must not match "go", "sadness" must match "sad"
+        self.assertEqual(self.recommender.find_matched_keywords("good sadness", ["go", "sad"]), ["sad"])
+
+    def test_offline_result_reports_no_llm(self):
+        result = self.recommender.recommend("I feel tired")
+        self.assertFalse(result["llm_used"])
+        self.assertIsNone(result["llm_error"])
+
+    def test_gemini_error_falls_back_honestly(self):
+        from unittest.mock import MagicMock
+
+        rec = SentimentSongRecommender(api_key="")
+        fake_client = MagicMock()
+        fake_client.models.generate_content.side_effect = RuntimeError("quota exceeded")
+        rec.explainer.client = fake_client
+
+        result = rec.recommend("Feeling lonely tonight.")
+        self.assertFalse(result["llm_used"])
+        self.assertIn("quota exceeded", result["llm_error"] or "")
+        self.assertTrue(len(result["mood_match"]["explanation"]) > 30)
 
     def test_empty_input_raises_error(self):
         with self.assertRaises(ValueError):

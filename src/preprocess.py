@@ -72,6 +72,11 @@ def load_raw_dataset(csv_path: Path = DEFAULT_CSV_PATH) -> pd.DataFrame:
     missing = required_cols - set(df.columns)
     if missing:
         raise ValueError(f"Dataset missing required columns: {missing}")
+
+    df = df.dropna(subset=list(required_cols)).copy()
+    df["Polarity_Score"] = pd.to_numeric(df["Polarity_Score"], errors="raise")
+    if df.empty:
+        raise ValueError("Dataset contains no valid rows after validation.")
     return df
 
 
