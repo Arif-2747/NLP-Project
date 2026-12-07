@@ -403,67 +403,97 @@
       "label": "GeminiExplainer",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L36",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "src_recommender_geminiexplainer",
-      "community": 3,
+      "community": 2,
       "norm_label": "geminiexplainer"
     },
     {
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L39",
+      "source_location": "L42",
       "_origin": "ast",
       "id": "src_recommender_geminiexplainer_init",
-      "community": 3,
+      "community": 2,
       "norm_label": ".__init__()"
     },
     {
       "label": ".is_available()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L56",
+      "source_location": "L60",
       "_origin": "ast",
       "id": "src_recommender_geminiexplainer_is_available",
-      "community": 3,
+      "community": 2,
       "norm_label": ".is_available()"
     },
     {
-      "label": ".explain()",
+      "label": "._build_config()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L60",
+      "source_location": "L64",
       "_origin": "ast",
-      "id": "src_recommender_geminiexplainer_explain",
-      "community": 3,
-      "norm_label": ".explain()"
+      "id": "src_recommender_geminiexplainer_build_config",
+      "community": 2,
+      "norm_label": "._build_config()"
     },
     {
       "label": "Any",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L60",
+      "source_location": "L64",
       "_origin": "ast",
       "id": "src_recommender_py_any",
-      "community": 3,
+      "community": 2,
       "norm_label": "any"
+    },
+    {
+      "label": "._generate_with_retry()",
+      "file_type": "code",
+      "source_file": "src/recommender.py",
+      "source_location": "L85",
+      "_origin": "ast",
+      "id": "src_recommender_geminiexplainer_generate_with_retry",
+      "community": 2,
+      "norm_label": "._generate_with_retry()"
+    },
+    {
+      "label": ".explain_pair()",
+      "file_type": "code",
+      "source_file": "src/recommender.py",
+      "source_location": "L116",
+      "_origin": "ast",
+      "id": "src_recommender_geminiexplainer_explain_pair",
+      "community": 2,
+      "norm_label": ".explain_pair()"
+    },
+    {
+      "label": ".explain()",
+      "file_type": "code",
+      "source_file": "src/recommender.py",
+      "source_location": "L161",
+      "_origin": "ast",
+      "id": "src_recommender_geminiexplainer_explain",
+      "community": 2,
+      "norm_label": ".explain()"
     },
     {
       "label": "._rule_based_fallback()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L100",
+      "source_location": "L193",
       "_origin": "ast",
       "id": "src_recommender_geminiexplainer_rule_based_fallback",
-      "community": 3,
+      "community": 2,
       "norm_label": "._rule_based_fallback()"
     },
     {
       "label": "SentimentSongRecommender",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L128",
+      "source_location": "L221",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender",
       "community": 3,
@@ -473,7 +503,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L131",
+      "source_location": "L224",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_init",
       "community": 3,
@@ -483,7 +513,7 @@
       "label": "Path",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L131",
+      "source_location": "L224",
       "_origin": "ast",
       "id": "src_recommender_py_path",
       "community": 3,
@@ -493,17 +523,17 @@
       "label": ".analyze_sentiment()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L150",
+      "source_location": "L243",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_analyze_sentiment",
-      "community": 3,
+      "community": 2,
       "norm_label": ".analyze_sentiment()"
     },
     {
       "label": ".compute_semantic_similarity()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L163",
+      "source_location": "L256",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_compute_semantic_similarity",
       "community": 4,
@@ -513,7 +543,7 @@
       "label": "ndarray",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L163",
+      "source_location": "L256",
       "_origin": "ast",
       "id": "ndarray",
       "community": 4,
@@ -523,20 +553,20 @@
       "label": ".find_matched_keywords()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L167",
+      "source_location": "L260",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_find_matched_keywords",
-      "community": 3,
+      "community": 2,
       "norm_label": ".find_matched_keywords()"
     },
     {
       "label": ".recommend()",
       "file_type": "code",
       "source_file": "src/recommender.py",
-      "source_location": "L172",
+      "source_location": "L265",
       "_origin": "ast",
       "id": "src_recommender_sentimentsongrecommender_recommend",
-      "community": 3,
+      "community": 2,
       "norm_label": ".recommend()"
     },
     {
@@ -553,49 +583,79 @@
       "label": "Handles LLM-powered emotional reasoning using Google Gemini API.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L37",
+      "source_location": "L38",
       "_origin": "ast",
-      "id": "src_recommender_rationale_37",
-      "community": 3,
+      "id": "src_recommender_rationale_38",
+      "community": 2,
       "norm_label": "handles llm-powered emotional reasoning using google gemini api."
     },
     {
       "label": "Check if Gemini client is configured and available.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L57",
+      "source_location": "L61",
       "_origin": "ast",
-      "id": "src_recommender_rationale_57",
-      "community": 3,
+      "id": "src_recommender_rationale_61",
+      "community": 2,
       "norm_label": "check if gemini client is configured and available."
+    },
+    {
+      "label": "Build fast GenerateContentConfig with minimal thinking latency.",
+      "file_type": "rationale",
+      "source_file": "src/recommender.py",
+      "source_location": "L65",
+      "_origin": "ast",
+      "id": "src_recommender_rationale_65",
+      "community": 2,
+      "norm_label": "build fast generatecontentconfig with minimal thinking latency."
+    },
+    {
+      "label": "Try primary Gemini model, failing over to fallback Flash models on 503/504/404.",
+      "file_type": "rationale",
+      "source_file": "src/recommender.py",
+      "source_location": "L86",
+      "_origin": "ast",
+      "id": "src_recommender_rationale_86",
+      "community": 2,
+      "norm_label": "try primary gemini model, failing over to fallback flash models on 503/504/404."
+    },
+    {
+      "label": "Generate both explanations in one Gemini JSON call to halve latency and avoid 50",
+      "file_type": "rationale",
+      "source_file": "src/recommender.py",
+      "source_location": "L123",
+      "_origin": "ast",
+      "id": "src_recommender_rationale_123",
+      "community": 2,
+      "norm_label": "generate both explanations in one gemini json call to halve latency and avoid 50"
     },
     {
       "label": "Return (explanation, error). error is None only when Gemini produced the text.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L67",
+      "source_location": "L168",
       "_origin": "ast",
-      "id": "src_recommender_rationale_67",
-      "community": 3,
+      "id": "src_recommender_rationale_168",
+      "community": 2,
       "norm_label": "return (explanation, error). error is none only when gemini produced the text."
     },
     {
       "label": "Deterministic explanation fallback when LLM API is offline or unconfigured.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L106",
+      "source_location": "L199",
       "_origin": "ast",
-      "id": "src_recommender_rationale_106",
-      "community": 3,
+      "id": "src_recommender_rationale_199",
+      "community": 2,
       "norm_label": "deterministic explanation fallback when llm api is offline or unconfigured."
     },
     {
       "label": "NLP pipeline combining VADER sentiment, TF-IDF cosine similarity, and Gemini rea",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L129",
+      "source_location": "L222",
       "_origin": "ast",
-      "id": "src_recommender_rationale_129",
+      "id": "src_recommender_rationale_222",
       "community": 3,
       "norm_label": "nlp pipeline combining vader sentiment, tf-idf cosine similarity, and gemini rea"
     },
@@ -603,19 +663,19 @@
       "label": "Analyze sentiment of user text using NLTK VADER.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L151",
+      "source_location": "L244",
       "_origin": "ast",
-      "id": "src_recommender_rationale_151",
-      "community": 3,
+      "id": "src_recommender_rationale_244",
+      "community": 2,
       "norm_label": "analyze sentiment of user text using nltk vader."
     },
     {
       "label": "Compute cosine similarity between user input and all song semantic profiles.",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L164",
+      "source_location": "L257",
       "_origin": "ast",
-      "id": "src_recommender_rationale_164",
+      "id": "src_recommender_rationale_257",
       "community": 4,
       "norm_label": "compute cosine similarity between user input and all song semantic profiles."
     },
@@ -623,20 +683,20 @@
       "label": "Return lyric keywords sharing a Porter stem with a user token (sadness -> sad, b",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L168",
+      "source_location": "L261",
       "_origin": "ast",
-      "id": "src_recommender_rationale_168",
-      "community": 3,
+      "id": "src_recommender_rationale_261",
+      "community": 2,
       "norm_label": "return lyric keywords sharing a porter stem with a user token (sadness -> sad, b"
     },
     {
       "label": "Return Mood Matching and Mood Uplifting recommendations with NLP metrics and rea",
       "file_type": "rationale",
       "source_file": "src/recommender.py",
-      "source_location": "L173",
+      "source_location": "L266",
       "_origin": "ast",
-      "id": "src_recommender_rationale_173",
-      "community": 3,
+      "id": "src_recommender_rationale_266",
+      "community": 2,
       "norm_label": "return mood matching and mood uplifting recommendations with nlp metrics and rea"
     },
     {
@@ -886,7 +946,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_gemini_fallback",
-      "community": 3,
+      "community": 2,
       "norm_label": ".test_gemini_fallback()"
     },
     {
@@ -920,10 +980,20 @@
       "norm_label": ".test_gemini_error_falls_back_honestly()"
     },
     {
+      "label": ".test_gemini_pair_failover_on_503_and_504()",
+      "file_type": "code",
+      "source_file": "tests/test_recommender.py",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "tests_test_recommender_testrecommender_test_gemini_pair_failover_on_503_and_504",
+      "community": 3,
+      "norm_label": ".test_gemini_pair_failover_on_503_and_504()"
+    },
+    {
       "label": ".test_empty_input_raises_error()",
       "file_type": "code",
       "source_file": "tests/test_recommender.py",
-      "source_location": "L105",
+      "source_location": "L129",
       "_origin": "ast",
       "id": "tests_test_recommender_testrecommender_test_empty_input_raises_error",
       "community": 3,
@@ -1664,7 +1734,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 4,
+      "community": 2,
       "community_name": "NLP Scoring & Dependency Stack",
       "norm_label": "nltk vader sentimentintensityanalyzer & local nltk_data lexicon",
       "id": "readme_vader_sentiment"
@@ -1694,7 +1764,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 3,
+      "community": 2,
       "community_name": "Gemini LLM Explanation Layer",
       "norm_label": "mood matching dual-goal ranking",
       "id": "readme_mood_matching_goal"
@@ -1739,7 +1809,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 3,
+      "community": 2,
       "community_name": "Gemini LLM Explanation Layer",
       "norm_label": "deterministic rule-based nlp explanation fallback",
       "id": "readme_deterministic_nlp_fallback"
@@ -1979,7 +2049,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 4,
+      "community": 2,
       "community_name": "NLP Scoring & Dependency Stack",
       "norm_label": "nltk (>=3.9.0, verified 3.9.4)",
       "id": "requirements_nltk"
@@ -2054,7 +2124,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 0,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "chat_history.md engineering log (mdxb sem 7 nlp)",
       "id": "chat_history_engineering_log"
@@ -2069,7 +2139,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 1,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "andrej karpathy guidelines (simplicity first, surgical changes, goal-driven)",
       "id": "chat_history_karpathy_guidelines"
@@ -2084,7 +2154,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 0,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "context engineering collection (staged pipelines, signal-to-noise)",
       "id": "chat_history_context_engineering"
@@ -2099,7 +2169,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 0,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "stage 1: discovery & problem alignment",
       "id": "chat_history_stage_1_discovery"
@@ -2114,7 +2184,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 1,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "stage 2: data preprocessing & song profile construction",
       "id": "chat_history_stage_2_preprocessing"
@@ -2129,7 +2199,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 1,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "stage 3: core nlp engine & gemini llm layer",
       "id": "chat_history_stage_3_recommender"
@@ -2159,7 +2229,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 0,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "stage 5: final documentation & academic wrap-up",
       "id": "chat_history_stage_5_documentation"
@@ -2174,7 +2244,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 1,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "backend-first delivery & natural language input scope decision",
       "id": "chat_history_backend_first_decision"
@@ -2189,7 +2259,7 @@
       "author": null,
       "contributor": null,
       "_origin": "semantic",
-      "community": 2,
+      "community": 1,
       "community_name": "Project Engineering Log & Guidelines",
       "norm_label": "architectural pivot: hybrid classical nlp + gemini-only llm reasoning",
       "id": "chat_history_gemini_pivot_rationale"
@@ -3087,11 +3157,41 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer",
+      "target": "src_recommender_geminiexplainer_build_config"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
       "source_location": "L49",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_recommender_geminiexplainer",
       "target": "src_recommender_geminiexplainer_explain"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer",
+      "target": "src_recommender_geminiexplainer_explain_pair"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer",
+      "target": "src_recommender_geminiexplainer_generate_with_retry"
     },
     {
       "relation": "method",
@@ -3127,11 +3227,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
-      "source": "src_recommender_rationale_37",
-      "target": "src_recommender_geminiexplainer",
-      "confidence_score": 1.0
+      "confidence_score": 1.0,
+      "source": "src_recommender_rationale_38",
+      "target": "src_recommender_geminiexplainer"
     },
     {
       "relation": "calls",
@@ -3180,11 +3280,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L57",
+      "source_location": "L61",
       "weight": 1.0,
-      "source": "src_recommender_rationale_57",
-      "target": "src_recommender_geminiexplainer_is_available",
-      "confidence_score": 1.0
+      "confidence_score": 1.0,
+      "source": "src_recommender_rationale_61",
+      "target": "src_recommender_geminiexplainer_is_available"
     },
     {
       "relation": "calls",
@@ -3198,15 +3298,36 @@
       "target": "src_recommender_geminiexplainer_is_available"
     },
     {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer_build_config",
+      "target": "src_recommender_py_any"
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L89",
+      "source_location": "L84",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "src_recommender_geminiexplainer_explain",
-      "target": "src_recommender_geminiexplainer_rule_based_fallback"
+      "source": "src_recommender_geminiexplainer_generate_with_retry",
+      "target": "src_recommender_geminiexplainer_build_config"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_rationale_65",
+      "target": "src_recommender_geminiexplainer_build_config"
     },
     {
       "relation": "references",
@@ -3220,25 +3341,15 @@
       "target": "src_recommender_py_any"
     },
     {
-      "relation": "rationale_for",
+      "relation": "references",
+      "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L67",
-      "weight": 1.0,
-      "source": "src_recommender_rationale_67",
-      "target": "src_recommender_geminiexplainer_explain",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/recommender.py",
-      "source_location": "L275",
+      "source_location": "L105",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "src_recommender_sentimentsongrecommender_recommend",
-      "target": "src_recommender_geminiexplainer_explain"
+      "source": "src_recommender_geminiexplainer_explain_pair",
+      "target": "src_recommender_py_any"
     },
     {
       "relation": "references",
@@ -3274,12 +3385,108 @@
       "target": "src_recommender_py_any"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L174",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer_explain",
+      "target": "src_recommender_geminiexplainer_generate_with_retry"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer_explain_pair",
+      "target": "src_recommender_geminiexplainer_generate_with_retry"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L106",
+      "source_location": "L86",
       "weight": 1.0,
-      "source": "src_recommender_rationale_106",
+      "source": "src_recommender_rationale_86",
+      "target": "src_recommender_geminiexplainer_generate_with_retry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L145",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer_explain_pair",
+      "target": "src_recommender_geminiexplainer_rule_based_fallback"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "src_recommender_rationale_123",
+      "target": "src_recommender_geminiexplainer_explain_pair",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L311",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_sentimentsongrecommender_recommend",
+      "target": "src_recommender_geminiexplainer_explain_pair"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_geminiexplainer_explain",
+      "target": "src_recommender_geminiexplainer_rule_based_fallback"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L168",
+      "weight": 1.0,
+      "source": "src_recommender_rationale_168",
+      "target": "src_recommender_geminiexplainer_explain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L275",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_recommender_sentimentsongrecommender_recommend",
+      "target": "src_recommender_geminiexplainer_explain"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/recommender.py",
+      "source_location": "L199",
+      "weight": 1.0,
+      "source": "src_recommender_rationale_199",
       "target": "src_recommender_geminiexplainer_rule_based_fallback",
       "confidence_score": 1.0
     },
@@ -3287,9 +3494,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L129",
+      "source_location": "L222",
       "weight": 1.0,
-      "source": "src_recommender_rationale_129",
+      "source": "src_recommender_rationale_222",
       "target": "src_recommender_sentimentsongrecommender",
       "confidence_score": 1.0
     },
@@ -3387,6 +3594,17 @@
       "target": "src_recommender_sentimentsongrecommender"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_recommender.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "source": "tests_test_recommender_testrecommender_test_gemini_pair_failover_on_503_and_504",
+      "target": "src_recommender_sentimentsongrecommender"
+    },
+    {
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -3412,9 +3630,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L151",
+      "source_location": "L244",
       "weight": 1.0,
-      "source": "src_recommender_rationale_151",
+      "source": "src_recommender_rationale_244",
       "target": "src_recommender_sentimentsongrecommender_analyze_sentiment",
       "confidence_score": 1.0
     },
@@ -3444,9 +3662,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L164",
+      "source_location": "L257",
       "weight": 1.0,
-      "source": "src_recommender_rationale_164",
+      "source": "src_recommender_rationale_257",
       "target": "src_recommender_sentimentsongrecommender_compute_semantic_similarity",
       "confidence_score": 1.0
     },
@@ -3476,9 +3694,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L168",
+      "source_location": "L261",
       "weight": 1.0,
-      "source": "src_recommender_rationale_168",
+      "source": "src_recommender_rationale_261",
       "target": "src_recommender_sentimentsongrecommender_find_matched_keywords",
       "confidence_score": 1.0
     },
@@ -3519,9 +3737,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/recommender.py",
-      "source_location": "L173",
+      "source_location": "L266",
       "weight": 1.0,
-      "source": "src_recommender_rationale_173",
+      "source": "src_recommender_rationale_266",
       "target": "src_recommender_sentimentsongrecommender_recommend",
       "confidence_score": 1.0
     },
@@ -3788,9 +4006,9 @@
       "source_file": "tests/test_recommender.py",
       "source_location": "L92",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_recommender_testrecommender",
-      "target": "tests_test_recommender_testrecommender_test_gemini_error_falls_back_honestly",
-      "confidence_score": 1.0
+      "target": "tests_test_recommender_testrecommender_test_gemini_error_falls_back_honestly"
     },
     {
       "relation": "method",
@@ -3801,6 +4019,16 @@
       "confidence_score": 1.0,
       "source": "tests_test_recommender_testrecommender",
       "target": "tests_test_recommender_testrecommender_test_gemini_fallback"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_recommender.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_recommender_testrecommender",
+      "target": "tests_test_recommender_testrecommender_test_gemini_pair_failover_on_503_and_504"
     },
     {
       "relation": "method",
@@ -3838,9 +4066,9 @@
       "source_file": "tests/test_recommender.py",
       "source_location": "L87",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_recommender_testrecommender",
-      "target": "tests_test_recommender_testrecommender_test_offline_result_reports_no_llm",
-      "confidence_score": 1.0
+      "target": "tests_test_recommender_testrecommender_test_offline_result_reports_no_llm"
     },
     {
       "relation": "method",
@@ -5075,5 +5303,5 @@
       "source_file": "README.md"
     }
   ],
-  "built_at_commit": "2c65100ec82c223e0ff328b9ac142b2f0f9f3a1e"
+  "built_at_commit": "ff0a8a9ae5c2dde8d0e703148698141cbe5b5690"
 }

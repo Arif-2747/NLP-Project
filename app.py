@@ -4,7 +4,6 @@ Warm editorial aesthetic pairing classical NLP telemetry with Gemini LLM reasoni
 """
 
 import html
-from typing import Optional
 import pandas as pd
 import streamlit as st
 
@@ -245,10 +244,9 @@ SAMPLE_PROMPTS = {
 
 
 @st.cache_resource
-def get_recommender(api_key_override: Optional[str]) -> SentimentSongRecommender:
-    """Cache the TF-IDF and VADER pipeline; re-init only when session API key changes."""
-    cleaned_key = api_key_override.strip() if api_key_override and api_key_override.strip() else None
-    return SentimentSongRecommender(api_key=cleaned_key)
+def get_recommender() -> SentimentSongRecommender:
+    """Cache the TF-IDF, VADER, and Gemini pipeline for the Streamlit server."""
+    return SentimentSongRecommender()
 
 
 def _polarity_to_percent(val: float) -> float:
@@ -336,31 +334,10 @@ def main() -> None:
     if "last_result" not in st.session_state:
         st.session_state["last_result"] = None
 
-    # Sidebar: System telemetry & Gemini key status
+    recommender = get_recommender()
+
+    # Sidebar: Pipeline specs & song catalog
     with st.sidebar:
-        st.markdown('<div class="eyebrow">System Diagnostics</div>', unsafe_allow_html=True)
-        api_override = st.text_input(
-            "Gemini API Key (Session Override)",
-            type="password",
-            help="Optional override for this browser session. Leave blank to use GEMINI_API_KEY from .env.",
-        )
-
-        recommender = get_recommender(api_override)
-        llm_active = recommender.explainer.is_available()
-        model_label = html.escape(recommender.explainer.model_name)
-
-        status_pill = (
-            f'<span class="pill pill-pos">Gemini Configured ({model_label})</span>'
-            if llm_active
-            else '<span class="pill pill-amber">Deterministic NLP Fallback</span>'
-        )
-        st.markdown(status_pill, unsafe_allow_html=True)
-        st.caption(
-            "When GEMINI_API_KEY is configured in `.env` or above, Gemini generates personalized emotional reasoning. "
-            "Otherwise, structured NLP explanations run offline."
-        )
-
-        st.divider()
         num_songs = len(recommender.profiles_df)
         num_artists = int(recommender.profiles_df["artist_name"].nunique())
         num_meanings = int(recommender.profiles_df["num_words"].sum())

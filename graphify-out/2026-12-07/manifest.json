@@ -1,0 +1,82 @@
+{
+  ".vscode/settings.json": {
+    "mtime": 1795621075.506182,
+    "ast_hash": "075760028455dda8bcce4d5ea2f5169a",
+    "semantic_hash": "075760028455dda8bcce4d5ea2f5169a"
+  },
+  "app.py": {
+    "mtime": 1796359630.3308294,
+    "ast_hash": "8a675923b0793f328ba85128c66671a2",
+    "semantic_hash": ""
+  },
+  "main.py": {
+    "mtime": 1796378820.2453883,
+    "ast_hash": "3375496b3a940ef2f74f3df10e1750e7",
+    "semantic_hash": ""
+  },
+  "pyrightconfig.json": {
+    "mtime": 1795620996.6616166,
+    "ast_hash": "309a4445774a3e9734b8546cb6f7cfb8",
+    "semantic_hash": "309a4445774a3e9734b8546cb6f7cfb8"
+  },
+  "src/__init__.py": {
+    "mtime": 1794461718.131445,
+    "ast_hash": "231def268cfbf214e47c77e9902155d8",
+    "semantic_hash": "231def268cfbf214e47c77e9902155d8"
+  },
+  "src/preprocess.py": {
+    "mtime": 1796359642.709126,
+    "ast_hash": "835d882d126d98db610a223bcbbe2709",
+    "semantic_hash": ""
+  },
+  "src/recommender.py": {
+    "mtime": 1796635916.256121,
+    "ast_hash": "00d65930495a7e3d882f36bb52d47ee1",
+    "semantic_hash": ""
+  },
+  "tests/__init__.py": {
+    "mtime": 1795620573.9944887,
+    "ast_hash": "61e0902cb688f9641568fd65551123bd",
+    "semantic_hash": "61e0902cb688f9641568fd65551123bd"
+  },
+  "tests/test_frontend.py": {
+    "mtime": 1796359675.975276,
+    "ast_hash": "921d57d4081dfc3ca01c8b2285cf0cff",
+    "semantic_hash": ""
+  },
+  "tests/test_preprocess.py": {
+    "mtime": 1795930019.8311095,
+    "ast_hash": "e8bcf195b3b77b60e5eb09c46ebea01d",
+    "semantic_hash": ""
+  },
+  "tests/test_recommender.py": {
+    "mtime": 1796635916.3774183,
+    "ast_hash": "505910d4bc4fa714a96ec7d97c605ac6",
+    "semantic_hash": ""
+  },
+  "CHAT_HISTORY.md": {
+    "mtime": 1795930010.9488873,
+    "ast_hash": "c314f549b2c4c22ccecb2440fe221fce",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795930672.2823224,
+    "ast_hash": "e4e2ba2dfb11db632b6d5fd175f022ba",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1795621942.002,
+    "ast_hash": "8f1093842cba7ff6777f0ed56c091067",
+    "semantic_hash": "8f1093842cba7ff6777f0ed56c091067"
+  },
+  "graphify-out/memory/query_20261125_185402_trace_each_and_everything_possible_across_the_proj.md": {
+    "mtime": 1795632842.3152063,
+    "ast_hash": "5fe01e39cedc7ae426fc14471ab26b3f",
+    "semantic_hash": ""
+  },
+  "nltk_data/sentiment/vader_lexicon/vader_lexicon.txt": {
+    "mtime": 1795537684.9772115,
+    "ast_hash": "071012629a9bec094d18658e0dc58e11",
+    "semantic_hash": ""
+  }
+}

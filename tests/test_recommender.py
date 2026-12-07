@@ -100,7 +100,31 @@ class TestRecommender(unittest.TestCase):
         result = rec.recommend("Feeling lonely tonight.")
         self.assertFalse(result["llm_used"])
         self.assertIn("quota exceeded", result["llm_error"] or "")
+        self.assertEqual(fake_client.models.generate_content.call_count, 1)
         self.assertTrue(len(result["mood_match"]["explanation"]) > 30)
+
+    def test_gemini_pair_failover_on_503_and_504(self):
+        from unittest.mock import MagicMock, patch
+
+        rec = SentimentSongRecommender(api_key="", model_name="gemini-3.8-flash")
+        fake_resp = MagicMock()
+        fake_resp.text = '{"mood_match": "Warm match text.", "mood_uplift": "Bright uplift text."}'
+        fake_client = MagicMock()
+        fake_client.models.generate_content.side_effect = [
+            RuntimeError("503 UNAVAILABLE: high demand"),
+            fake_resp,
+        ]
+        rec.explainer.client = fake_client
+
+        with patch("src.recommender.time.sleep"):
+            result = rec.recommend("Feeling lonely tonight.")
+
+        self.assertTrue(result["llm_used"])
+        self.assertIsNone(result["llm_error"])
+        self.assertEqual(result["llm_model"], "gemini-3.5-flash-lite")
+        self.assertEqual(fake_client.models.generate_content.call_count, 2)
+        self.assertEqual(result["mood_match"]["explanation"], "Warm match text.")
+        self.assertEqual(result["mood_uplift"]["explanation"], "Bright uplift text.")
 
     def test_empty_input_raises_error(self):
         with self.assertRaises(ValueError):

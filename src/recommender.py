@@ -4,10 +4,11 @@ Combines VADER sentiment analysis, TF-IDF cosine similarity, and Google Gemini
 to recommend songs matching or uplifting the user's emotional state.
 """
 
-from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
+import json
 import os
 import re
+import time
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
@@ -36,19 +37,22 @@ _stem = lru_cache(maxsize=None)(PorterStemmer().stem)
 class GeminiExplainer:
     """Handles LLM-powered emotional reasoning using Google Gemini API."""
 
+    FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite")
+
     def __init__(self, api_key: Optional[str] = None, model_name: Optional[str] = None):
         # Honor explicit empty string so callers/tests can force offline fallback
         self.api_key = os.getenv("GEMINI_API_KEY") if api_key is None else api_key
         self.model_name = (model_name or os.getenv("GEMINI_MODEL") or "gemini-3.8-flash").strip()
+        self.last_model_used = self.model_name
         self.client = None
         if self.api_key and self.api_key.strip() and self.api_key != "your_gemini_api_key_here":
             try:
                 from google import genai
                 from google.genai import types
-                # 30 s cap so a stalled request cannot freeze the UI
+                # 60 s cap to tolerate Gemini cold starts without freezing the UI indefinitely
                 self.client = genai.Client(
                     api_key=self.api_key.strip(),
-                    http_options=types.HttpOptions(timeout=30_000),
+                    http_options=types.HttpOptions(timeout=60_000),
                 )
             except Exception:
                 self.client = None
@@ -56,6 +60,103 @@ class GeminiExplainer:
     def is_available(self) -> bool:
         """Check if Gemini client is configured and available."""
         return self.client is not None
+
+    def _build_config(self, model_name: str, json_output: bool = False) -> Any:
+        """Build fast GenerateContentConfig with minimal thinking latency."""
+        from google.genai import types
+
+        model_lower = model_name.lower()
+        thinking_cfg = None
+        if any(tag in model_lower for tag in ("gemini-3.7", "gemini-3.8")):
+            # 3.7/3.8 reject MINIMAL with 400 INVALID_ARGUMENT; LOW is the fastest supported level
+            thinking_cfg = types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)
+        elif "gemini-3" in model_lower:
+            thinking_cfg = types.ThinkingConfig(thinking_level=types.ThinkingLevel.MINIMAL)
+        elif "gemini-2.5" in model_lower:
+            thinking_cfg = types.ThinkingConfig(thinking_budget=0)
+
+        kwargs: Dict[str, Any] = {"max_output_tokens": 1024}
+        if thinking_cfg is not None:
+            kwargs["thinking_config"] = thinking_cfg
+        if json_output:
+            kwargs["response_mime_type"] = "application/json"
+        return types.GenerateContentConfig(**kwargs)
+
+    def _generate_with_retry(self, prompt: str, json_output: bool = False) -> Tuple[Optional[str], Optional[str]]:
+        """Try primary Gemini model, failing over to fallback Flash models on 503/504/404."""
+        if self.client is None:
+            return None, "Gemini not configured"
+
+        models_to_try = list(dict.fromkeys([self.model_name, *self.FALLBACK_MODELS]))
+        last_error: Optional[str] = None
+        for idx, candidate_model in enumerate(models_to_try):
+            config = self._build_config(candidate_model, json_output=json_output)
+            try:
+                response = self.client.models.generate_content(
+                    model=candidate_model,
+                    contents=prompt,
+                    config=config,
+                )
+                if response and response.text:
+                    self.last_model_used = candidate_model
+                    return response.text.strip(), None
+                last_error = f"{candidate_model} returned an empty response"
+            except Exception as exc:
+                last_error = f"{type(exc).__name__}: {exc}"[:200]
+                is_failover = any(
+                    tok in last_error
+                    for tok in ("504", "503", "429", "DEADLINE_EXCEEDED", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "Timeout", "404", "NOT_FOUND")
+                )
+                if is_failover and idx < len(models_to_try) - 1:
+                    time.sleep(0.5)
+                    continue
+                break
+        return None, last_error
+
+    def explain_pair(
+        self,
+        user_input: str,
+        user_sentiment: Dict[str, Any],
+        match_rec: Dict[str, Any],
+        uplift_rec: Dict[str, Any],
+    ) -> Tuple[str, str, Optional[str]]:
+        """Generate both explanations in one Gemini JSON call to halve latency and avoid 504 timeouts."""
+        if self.client is not None:
+            prompt = (
+                "You are an empathetic Music & NLP specialist explaining two song recommendations.\n\n"
+                f"User's Statement: \"{user_input}\"\n"
+                f"Detected Sentiment: {user_sentiment['label']} (polarity {user_sentiment['compound']:+.2f})\n\n"
+                f"1. Mood Matching Song: {match_rec['song_name']} by {match_rec['artist_name']}\n"
+                f"   Category: {match_rec['emotion_category']}\n"
+                f"   Lyric Keywords: {', '.join(match_rec['words'])}\n"
+                f"   Matched Themes: {', '.join(match_rec.get('matched_keywords', [])) or 'General emotional alignment'}\n\n"
+                f"2. Mood Uplifting Song: {uplift_rec['song_name']} by {uplift_rec['artist_name']}\n"
+                f"   Category: {uplift_rec['emotion_category']}\n"
+                f"   Uplifting Role: {uplift_rec['uplifting_role']}\n"
+                f"   Lyric Keywords: {', '.join(uplift_rec['words'])}\n\n"
+                'Return ONLY a JSON object with keys "mood_match" and "mood_uplift". '
+                "Each value must be a warm, conversational 1-2 paragraph explanation connecting the user's words to the song's themes and goal."
+            )
+            text, err = self._generate_with_retry(prompt, json_output=True)
+            if text and err is None:
+                cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text).strip()
+                try:
+                    parsed = json.loads(cleaned)
+                    m_txt = str(parsed.get("mood_match", "")).strip()
+                    u_txt = str(parsed.get("mood_uplift", "")).strip()
+                    if m_txt and u_txt:
+                        return m_txt, u_txt, None
+                    err = "Gemini JSON missing mood_match/mood_uplift"
+                except Exception as exc:
+                    err = f"Invalid Gemini JSON: {exc}"[:200]
+        else:
+            err = "Gemini not configured"
+
+        return (
+            self._rule_based_fallback(user_sentiment, match_rec, "Mood Matching"),
+            self._rule_based_fallback(user_sentiment, uplift_rec, "Mood Uplifting"),
+            err,
+        )
 
     def explain(
         self,
@@ -65,37 +166,29 @@ class GeminiExplainer:
         goal_type: str,
     ) -> Tuple[str, Optional[str]]:
         """Return (explanation, error). error is None only when Gemini produced the text."""
-        error = "Gemini not configured"
         if self.client is not None:
-            try:
-                prompt = (
-                    f"You are an empathetic, insightful Music & NLP specialist explaining a song recommendation.\n\n"
-                    f"User's Statement: \"{user_input}\"\n"
-                    f"Detected Sentiment: Polarity Score {user_sentiment['compound']:.2f} "
-                    f"({user_sentiment['label']})\n"
-                    f"Recommendation Mode: {goal_type}\n"
-                    f"Recommended Song: {song_rec['song_name']} by {song_rec['artist_name']}\n"
-                    f"Song Emotional Category: {song_rec['emotion_category']}\n"
-                    f"Song Lyrical Keywords: {', '.join(song_rec['words'])}\n"
-                    f"Song Uplifting Role: {song_rec['uplifting_role']}\n"
-                    f"Matched Themes: {', '.join(song_rec.get('matched_keywords', [])) or 'General emotional alignment'}\n\n"
-                    f"Instructions: Write a warm, thoughtful explanation (2-3 short paragraphs) addressing the user. "
-                    f"Explain why this specific song was chosen for their emotional state, how the lyrics/themes relate "
-                    f"to what they said, and how listening to it will fulfill the {goal_type.lower()} goal. "
-                    f"Keep it conversational, natural, and validating."
-                )
+            prompt = (
+                f"You are an empathetic, insightful Music & NLP specialist explaining a song recommendation.\n\n"
+                f"User's Statement: \"{user_input}\"\n"
+                f"Detected Sentiment: Polarity Score {user_sentiment['compound']:.2f} "
+                f"({user_sentiment['label']})\n"
+                f"Recommendation Mode: {goal_type}\n"
+                f"Recommended Song: {song_rec['song_name']} by {song_rec['artist_name']}\n"
+                f"Song Emotional Category: {song_rec['emotion_category']}\n"
+                f"Song Lyrical Keywords: {', '.join(song_rec['words'])}\n"
+                f"Song Uplifting Role: {song_rec['uplifting_role']}\n"
+                f"Matched Themes: {', '.join(song_rec.get('matched_keywords', [])) or 'General emotional alignment'}\n\n"
+                f"Instructions: Write a warm, concise explanation (1-2 short paragraphs) addressing the user. "
+                f"Explain why this specific song was chosen for their emotional state, how the lyrics/themes relate "
+                f"to what they said, and how listening to it will fulfill the {goal_type.lower()} goal."
+            )
+            text, err = self._generate_with_retry(prompt, json_output=False)
+            if text and err is None:
+                return text, None
+        else:
+            err = "Gemini not configured"
 
-                response = self.client.models.generate_content(
-                    model=self.model_name,
-                    contents=prompt,
-                )
-                if response and response.text:
-                    return response.text.strip(), None
-                error = "Gemini returned an empty response"
-            except Exception as exc:
-                error = f"{type(exc).__name__}: {exc}"[:200]
-
-        return self._rule_based_fallback(user_sentiment, song_rec, goal_type), error
+        return self._rule_based_fallback(user_sentiment, song_rec, goal_type), err
 
     def _rule_based_fallback(
         self,
@@ -226,19 +319,11 @@ class SentimentSongRecommender:
                     top_uplift = cand
                     break
 
-        # Run the two Gemini explanations concurrently to halve live latency
-        if self.explainer.is_available():
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                f_match = pool.submit(self.explainer.explain, user_input, user_sent, top_match, "Mood Matching")
-                f_uplift = pool.submit(self.explainer.explain, user_input, user_sent, top_uplift, "Mood Uplifting")
-                (match_explanation, match_err), (uplift_explanation, uplift_err) = f_match.result(), f_uplift.result()
-        else:
-            match_explanation, match_err = self.explainer.explain(user_input, user_sent, top_match, "Mood Matching")
-            uplift_explanation, uplift_err = self.explainer.explain(user_input, user_sent, top_uplift, "Mood Uplifting")
-
-        # Report Gemini as used only when it actually wrote both explanations
-        llm_used = match_err is None and uplift_err is None
-        llm_error = (match_err or uplift_err) if self.explainer.is_available() else None
+        match_explanation, uplift_explanation, raw_err = self.explainer.explain_pair(
+            user_input, user_sent, top_match, top_uplift
+        )
+        llm_used = raw_err is None
+        llm_error = raw_err if self.explainer.is_available() else None
 
         return {
             "user_input": user_input,
@@ -249,7 +334,7 @@ class SentimentSongRecommender:
             "all_ranked_uplifting": uplift_ranked[:3],
             "llm_used": llm_used,
             "llm_error": llm_error,
-            "llm_model": self.explainer.model_name,
+            "llm_model": self.explainer.last_model_used,
         }
 
 
